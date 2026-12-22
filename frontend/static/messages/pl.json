@@ -3031,6 +3031,7 @@
         "loading": "Ładowanie...",
         "fields": {
           "commonName": "Nazwa pospolita ptaka (np. \"Kardynał szkarłatny\")",
+          "displayName": "Twoja własna nazwa wyświetlana gatunku lub nazwa zwyczajowa, jeśli nie ustawiono",
           "scientificName": "Nazwa naukowa (np. \"Cardinalis cardinalis\")",
           "confidence": "Wartość pewności (0,0 do 1,0)",
           "confidencePercent": "Pewność jako procent (np. \"99\")",

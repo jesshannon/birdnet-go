@@ -291,6 +291,7 @@
 
   const templateFieldKeys = [
     'commonName',
+    'displayName',
     'scientificName',
     'confidence',
     'confidencePercent',
@@ -309,6 +310,7 @@
 
   const templateFieldNames: Record<(typeof templateFieldKeys)[number], string> = {
     commonName: 'CommonName',
+    displayName: 'DisplayName',
     scientificName: 'ScientificName',
     confidence: 'Confidence',
     confidencePercent: 'ConfidencePercent',

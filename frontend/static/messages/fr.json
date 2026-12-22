@@ -3031,6 +3031,7 @@
         "loading": "Chargement...",
         "fields": {
           "commonName": "Nom commun de l'oiseau (ex., \"Cardinal rouge\")",
+          "displayName": "Votre nom d'affichage personnalisé pour l'espèce, ou le nom commun s'il n'est pas défini",
           "scientificName": "Nom scientifique (ex., \"Cardinalis cardinalis\")",
           "confidence": "Valeur de confiance (0,0 à 1,0)",
           "confidencePercent": "Confiance en pourcentage (ex., \"99\")",

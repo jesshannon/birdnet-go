@@ -3031,6 +3031,7 @@
         "loading": "Inlezen...",
         "fields": {
           "commonName": "Algemene vogelnaam (bijv. \"Kardinaal\")",
+          "displayName": "Je eigen weergavenaam voor de soort, of de gewone naam als er geen is ingesteld",
           "scientificName": "Wetenschappelijke naam (bijv. \"Cardinalis cardinalis\")",
           "confidence": "Betrouwbaarheidswaarde (0,0 tot 1,0)",
           "confidencePercent": "Betrouwbaarheid als percentage (bijv. \"99\")",

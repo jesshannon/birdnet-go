@@ -3031,6 +3031,7 @@
         "loading": "Načítava sa...",
         "fields": {
           "commonName": "Bežný názov vtáka (napr. \"Kardinálik červený\")",
+          "displayName": "Váš vlastný zobrazovaný názov druhu, alebo bežný názov, ak nie je nastavený",
           "scientificName": "Vedecký názov (napr. \"Cardinalis cardinalis\")",
           "confidence": "Hodnota spoľahlivosti (0,0 až 1,0)",
           "confidencePercent": "Spoľahlivosť v percentách (napr. \"99\")",

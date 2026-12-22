@@ -3031,6 +3031,7 @@
         "loading": "Cargando...",
         "fields": {
           "commonName": "Nombre común del ave (ej., \"Cardenal norteño\")",
+          "displayName": "Tu nombre visible personalizado para la especie, o el nombre común si no hay ninguno",
           "scientificName": "Nombre científico (ej., \"Cardinalis cardinalis\")",
           "confidence": "Valor de confianza (0.0 a 1.0)",
           "confidencePercent": "Confianza como porcentaje (ej., \"99\")",

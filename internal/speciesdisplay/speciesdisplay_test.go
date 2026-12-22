@@ -165,3 +165,22 @@ func TestCache_RebuildsOnlyWhenInputsChange(t *testing.T) {
 
 	assert.Zero(t, cache.Get(nil, source, resolve).Len())
 }
+
+func TestForDetection(t *testing.T) {
+	t.Parallel()
+	settings := &conf.Settings{}
+	settings.BirdNET.Locale = testLocale
+	settings.Realtime.Species.Config = map[string]conf.SpeciesConfig{
+		// Keyed by a common name OpenFauna does not know: only the detection's
+		// own common name can match it, the same way its threshold applies.
+		"robin redbreast": {Threshold: 0.5, DisplayName: "Robin"},
+		"turdus merula":   {DisplayName: "Blackbird"},
+		"great tit":       {Threshold: 0.7},
+	}
+
+	assert.Equal(t, "Robin", ForDetection(settings, "Robin Redbreast", "Erithacus rubecula"))
+	assert.Equal(t, "Blackbird", ForDetection(settings, "Eurasian Blackbird", "Turdus merula"))
+	assert.Empty(t, ForDetection(settings, "Great Tit", "Parus major"))
+	assert.Empty(t, ForDetection(nil, "Robin Redbreast", "Erithacus rubecula"))
+	assert.Empty(t, ForDetection(&conf.Settings{}, "Robin Redbreast", "Erithacus rubecula"))
+}

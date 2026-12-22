@@ -607,3 +607,32 @@ func TestMQTTAPIContract_NoUnexpectedCamelCaseConversions(t *testing.T) {
 			f.wrong, f.correct, f.reason)
 	}
 }
+
+// TestMQTTAPIContract_DisplayName pins the optional camelCase displayName field:
+// the user's custom species name, present when set and omitted otherwise, while
+// the frozen CommonName keeps the species' common name.
+func TestMQTTAPIContract_DisplayName(t *testing.T) {
+	t.Parallel()
+
+	note := NoteWithBirdImage{
+		Note: datastore.Note{
+			CommonName:     "European Robin",
+			ScientificName: "Erithacus rubecula",
+			Source:         testAudioSource(),
+		},
+		DisplayName: "Robin",
+	}
+	jsonData, err := json.Marshal(note)
+	require.NoError(t, err)
+	var jsonMap map[string]any
+	require.NoError(t, json.Unmarshal(jsonData, &jsonMap))
+	assert.Equal(t, "Robin", jsonMap["displayName"])
+	assert.Equal(t, "European Robin", jsonMap["CommonName"], "CommonName is unchanged")
+
+	note.DisplayName = ""
+	jsonData, err = json.Marshal(note)
+	require.NoError(t, err)
+	jsonMap = map[string]any{}
+	require.NoError(t, json.Unmarshal(jsonData, &jsonMap))
+	assert.NotContains(t, jsonMap, "displayName", "displayName is omitted when no custom name is set")
+}

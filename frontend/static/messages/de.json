@@ -3031,6 +3031,7 @@
         "loading": "Laden...",
         "fields": {
           "commonName": "Vogelname (z.B. \"Kardinal\")",
+          "displayName": "Dein eigener Anzeigename der Art oder der gewöhnliche Name, wenn keiner festgelegt ist",
           "scientificName": "Wissenschaftlicher Name (z.B. \"Cardinalis cardinalis\")",
           "confidence": "Konfidenzwert (0,0 bis 1,0)",
           "confidencePercent": "Konfidenz als Prozent (z.B. \"99\")",

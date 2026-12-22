@@ -3031,6 +3031,7 @@
         "loading": "Betöltés...",
         "fields": {
           "commonName": "Faj közhasználatú neve (pl., \"Sisakos cinege\")",
+          "displayName": "A fajhoz megadott saját megjelenített név, vagy a köznapi név, ha nincs megadva",
           "scientificName": "Tudományos név (pl., \"Lophophanes cristatus\")",
           "confidence": "Megbízhatósági érték (0.0 - 1.0)",
           "confidencePercent": "Megbízhatóság százalékként (pl., \"99\")",

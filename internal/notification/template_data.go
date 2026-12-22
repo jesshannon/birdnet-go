@@ -7,12 +7,18 @@ import (
 	"strings"
 	"time"
 
+	"github.com/tphakala/birdnet-go/internal/conf"
 	"github.com/tphakala/birdnet-go/internal/events"
 	"github.com/tphakala/birdnet-go/internal/logger"
+	"github.com/tphakala/birdnet-go/internal/speciesdisplay"
 )
 
 type TemplateData struct {
-	CommonName         string
+	CommonName string
+	// DisplayName is the user's custom name for the species
+	// (realtime.species.config displayName), or CommonName when none is set,
+	// so a template can use {{.DisplayName}} unconditionally.
+	DisplayName        string
 	ScientificName     string
 	Confidence         float64
 	ConfidencePercent  string
@@ -98,8 +104,11 @@ func NewTemplateData(event events.DetectionEvent, baseURL string, timeAs24h bool
 		imageURL = fmt.Sprintf("%s/api/v2/media/species-image?scientific_name=%s", baseURL, encodedScientificName)
 	}
 
+	commonName := event.GetSpeciesName()
+
 	return &TemplateData{
-		CommonName:         event.GetSpeciesName(),
+		CommonName:         commonName,
+		DisplayName:        SpeciesDisplayName(conf.GetSettings(), commonName, scientificName),
 		ScientificName:     scientificName,
 		Confidence:         confidence,
 		ConfidencePercent:  confidencePercent,
@@ -115,6 +124,16 @@ func NewTemplateData(event events.DetectionEvent, baseURL string, timeAs24h bool
 		DaysSinceFirstSeen: event.GetDaysSinceFirstSeen(),
 		DaysSinceLastSeen:  daysSinceLastSeen,
 	}
+}
+
+// SpeciesDisplayName returns the name templates show as {{.DisplayName}}: the
+// user's custom display name for the species from the given settings snapshot,
+// or commonName when none is set (or settings is nil).
+func SpeciesDisplayName(settings *conf.Settings, commonName, scientificName string) string {
+	if name := speciesdisplay.ForDetection(settings, commonName, scientificName); name != "" {
+		return name
+	}
+	return commonName
 }
 
 // BuildBaseURL constructs the base URL for notification links based on host, port, and TLS settings.

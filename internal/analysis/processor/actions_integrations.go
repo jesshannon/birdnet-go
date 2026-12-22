@@ -18,6 +18,7 @@ import (
 	"github.com/tphakala/birdnet-go/internal/mqtt"
 	"github.com/tphakala/birdnet-go/internal/notification"
 	"github.com/tphakala/birdnet-go/internal/privacy"
+	"github.com/tphakala/birdnet-go/internal/speciesdisplay"
 	"github.com/tphakala/birdnet-go/internal/wallclock"
 )
 
@@ -40,10 +41,14 @@ type NoteWithBirdImage struct {
 	ID     *struct{} `json:"ID,omitempty"`     // Suppressed: use detectionId instead
 	Source *struct{} `json:"Source,omitempty"` // Suppressed: use sourceId instead
 
-	DetectionID uint                    `json:"detectionId"`          // Database ID for URL construction (e.g., /api/v2/audio/{id})
-	SourceID    string                  `json:"sourceId"`             // Audio source ID of the detection; HA discovery sensors read the per-source topic keyed by it
-	SourceName  string                  `json:"sourceName,omitempty"` // Display name for stable source mapping (#2799)
-	BirdImage   imageprovider.BirdImage `json:"BirdImage"`            // PascalCase for backward compatibility - DO NOT CHANGE
+	DetectionID uint   `json:"detectionId"`          // Database ID for URL construction (e.g., /api/v2/audio/{id})
+	SourceID    string `json:"sourceId"`             // Audio source ID of the detection; HA discovery sensors read the per-source topic keyed by it
+	SourceName  string `json:"sourceName,omitempty"` // Display name for stable source mapping (#2799)
+	// DisplayName is the user's custom name for the species
+	// (realtime.species.config displayName), omitted when none is set.
+	// CommonName is unchanged.
+	DisplayName string                  `json:"displayName,omitempty"`
+	BirdImage   imageprovider.BirdImage `json:"BirdImage"` // PascalCase for backward compatibility - DO NOT CHANGE
 	// SpeciesFirstDetectedAt is the species' earliest previous detection
 	// (all-time, excluding the current detection). Null when this is the
 	// species' first-ever detection, or when the lookup fails or no datastore
@@ -345,6 +350,7 @@ func (a *MqttAction) Execute(ctx context.Context, data any) error {
 		DetectionID:            detectionID, // Explicit field for URL construction (e.g., /api/v2/audio/{id})
 		SourceID:               note.Source.ID,
 		SourceName:             note.Source.DisplayName,
+		DisplayName:            speciesdisplay.ForDetection(s, a.Result.Species.CommonName, a.Result.Species.ScientificName),
 		BirdImage:              birdImage,
 		SpeciesFirstDetectedAt: firstSeen,
 		SpeciesLastDetectedAt:  lastSeen,

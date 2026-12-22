@@ -1048,6 +1048,7 @@ func (c *Handler) CreateTestNewSpeciesNotification(ctx echo.Context) error {
 	// Create test template data with realistic values
 	testTemplateData := &notification.TemplateData{
 		CommonName:         "Test Bird Species",
+		DisplayName:        "Test Bird Species",
 		ScientificName:     "Testus birdicus",
 		Confidence:         testNotificationConfidence,
 		ConfidencePercent:  "99",

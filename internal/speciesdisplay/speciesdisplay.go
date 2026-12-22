@@ -164,3 +164,28 @@ func (c *Cache) Get(settings *conf.Settings, source any, resolve CommonResolver)
 	c.current.Store(&cacheEntry{settings: settings, source: source, names: names})
 	return names
 }
+
+// detectionCache backs ForDetection. It is keyed by settings only (no name
+// source), so it is shared by every caller outside the API.
+var detectionCache Cache
+
+// ForDetection returns the custom display name for a detected species, or ""
+// when it has none. It matches config entries the way species thresholds do: a
+// key equal to the detection's common name (case-insensitive) wins, otherwise
+// the key is resolved to a scientific name through OpenFauna or taken as one
+// (see Build). Use it where no species-name index is at hand, such as
+// notifications and MQTT; it reads only the given settings snapshot, so
+// settings changes apply to the next call.
+func ForDetection(settings *conf.Settings, commonName, scientificName string) string {
+	if settings == nil || len(settings.Realtime.Species.Config) == 0 {
+		return ""
+	}
+	if commonName != "" {
+		if cfg, ok := settings.Realtime.Species.Config[strings.ToLower(commonName)]; ok {
+			if name := strings.TrimSpace(cfg.DisplayName); name != "" {
+				return name
+			}
+		}
+	}
+	return detectionCache.Get(settings, nil, nil).Lookup(scientificName)
+}

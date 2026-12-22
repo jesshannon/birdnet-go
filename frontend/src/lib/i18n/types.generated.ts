@@ -2272,6 +2272,7 @@ export type TranslationKey =
   | 'settings.notifications.templates.variablesDescription'
   | 'settings.notifications.templates.loading'
   | 'settings.notifications.templates.fields.commonName'
+  | 'settings.notifications.templates.fields.displayName'
   | 'settings.notifications.templates.fields.scientificName'
   | 'settings.notifications.templates.fields.confidence'
   | 'settings.notifications.templates.fields.confidencePercent'

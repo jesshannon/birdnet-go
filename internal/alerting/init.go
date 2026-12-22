@@ -226,6 +226,7 @@ func buildTemplateDataFromProps(props map[string]any) *notification.TemplateData
 
 	return &notification.TemplateData{
 		CommonName:         commonName,
+		DisplayName:        notification.SpeciesDisplayName(conf.GetSettings(), commonName, scientificName),
 		ScientificName:     scientificName,
 		Confidence:         confidence,
 		ConfidencePercent:  confidencePercent,

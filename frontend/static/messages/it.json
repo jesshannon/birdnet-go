@@ -3031,6 +3031,7 @@
         "loading": "Caricamento...",
         "fields": {
           "commonName": "Nome comune dell'uccello (es., \"Cardinale rosso\")",
+          "displayName": "Il nome visualizzato personalizzato della specie, oppure il nome comune se non è impostato",
           "scientificName": "Nome scientifico (es., \"Cardinalis cardinalis\")",
           "confidence": "Valore di confidenza (0,0 a 1,0)",
           "confidencePercent": "Confidenza in percentuale (es., \"99\")",

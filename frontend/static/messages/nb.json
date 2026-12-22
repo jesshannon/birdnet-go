@@ -3031,6 +3031,7 @@
         "loading": "Laster...",
         "fields": {
           "commonName": "Fuglens norske navn (f.eks. «Kjøttmeis»)",
+          "displayName": "Ditt eget visningsnavn for arten, eller det vanlige navnet hvis ingen er satt",
           "scientificName": "Vitenskapelig navn (f.eks. «Parus major»)",
           "confidence": "Sikkerhetsverdien (0,0 til 1,0)",
           "confidencePercent": "Sikkerhet som prosentandel (f.eks. «99»)",

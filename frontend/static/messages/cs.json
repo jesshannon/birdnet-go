@@ -3031,6 +3031,7 @@
         "loading": "Načítá se...",
         "fields": {
           "commonName": "Běžný název ptáka (např. \"Kardinál červený\")",
+          "displayName": "Váš vlastní zobrazovaný název druhu, nebo běžný název, pokud není nastaven",
           "scientificName": "Vědecký název (např. \"Cardinalis cardinalis\")",
           "confidence": "Hodnota jistoty (0,0 až 1,0)",
           "confidencePercent": "Jistota v procentech (např. \"99\")",

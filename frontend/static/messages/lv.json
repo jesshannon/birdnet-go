@@ -3031,6 +3031,7 @@
         "loading": "Ielādē...",
         "fields": {
           "commonName": "Putna vispārīgais nosaukums (piem., \"Sarkanais kardināls\")",
+          "displayName": "Jūsu pielāgotais sugas attēlojamais nosaukums vai parastais nosaukums, ja tas nav iestatīts",
           "scientificName": "Zinātniskais nosaukums (piem., \"Cardinalis cardinalis\")",
           "confidence": "Ticamības vērtība (no 0,0 līdz 1,0)",
           "confidencePercent": "Ticamība procentos (piem., \"99\")",

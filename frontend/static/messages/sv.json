@@ -3031,6 +3031,7 @@
         "loading": "Laddar...",
         "fields": {
           "commonName": "Fågelns allmänna namn (t.ex. \"Nordkardinal\")",
+          "displayName": "Ditt eget visningsnamn för arten, eller det vanliga namnet om inget är angivet",
           "scientificName": "Vetenskapligt namn (t.ex. \"Cardinalis cardinalis\")",
           "confidence": "Konfidensvärde (0.0 till 1.0)",
           "confidencePercent": "Konfidens i procent (t.ex. \"99\")",

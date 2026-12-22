@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+
+	"github.com/tphakala/birdnet-go/internal/conf"
 )
 
 func TestBuildBaseURL(t *testing.T) {
@@ -301,4 +303,17 @@ func BenchmarkBuildBaseURL(b *testing.B) {
 			}
 		})
 	}
+}
+
+func TestSpeciesDisplayName(t *testing.T) {
+	t.Parallel()
+	settings := &conf.Settings{}
+	settings.Realtime.Species.Config = map[string]conf.SpeciesConfig{
+		"european robin": {Threshold: 0.5, DisplayName: "Robin"},
+	}
+
+	assert.Equal(t, "Robin", SpeciesDisplayName(settings, "European Robin", "Erithacus rubecula"))
+	assert.Equal(t, "Great Tit", SpeciesDisplayName(settings, "Great Tit", "Parus major"),
+		"falls back to the common name")
+	assert.Equal(t, "European Robin", SpeciesDisplayName(nil, "European Robin", "Erithacus rubecula"))
 }

@@ -3031,6 +3031,7 @@
         "loading": "Ladataan...",
         "fields": {
           "commonName": "Linnun yleisnimi (esim. \"Punakardinaali\")",
+          "displayName": "Lajille asettamasi oma näyttönimi tai yleisnimi, jos sitä ei ole asetettu",
           "scientificName": "Tieteellinen nimi (esim. \"Cardinalis cardinalis\")",
           "confidence": "Luottamusarvo (0,0-1,0)",
           "confidencePercent": "Luottamus prosentteina (esim. \"99\")",

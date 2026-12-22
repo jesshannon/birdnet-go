@@ -3031,6 +3031,7 @@
         "loading": "Indlæser...",
         "fields": {
           "commonName": "Fuglens almindelige navn (f.eks. \"Rødhals\")",
+          "displayName": "Dit eget visningsnavn for arten, eller det almindelige navn hvis intet er angivet",
           "scientificName": "Videnskabeligt navn (f.eks. \"Erithacus rubecula\")",
           "confidence": "Konfidensværdi (0,0 til 1,0)",
           "confidencePercent": "Konfidens i procent (f.eks. \"99\")",
