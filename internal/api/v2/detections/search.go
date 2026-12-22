@@ -13,6 +13,7 @@ import (
 	"github.com/tphakala/birdnet-go/internal/api/v2/apicore"
 	"github.com/tphakala/birdnet-go/internal/datastore"
 	"github.com/tphakala/birdnet-go/internal/logger"
+	"github.com/tphakala/birdnet-go/internal/speciesdisplay"
 )
 
 const defaultSearchTimeout = 60 * time.Second
@@ -217,9 +218,11 @@ func sanitizeSpeciesScientific(in []string) []string {
 }
 
 // resolveCommonNameSubstrings returns the scientific names whose common name in
-// the active server locale contains input. The facade pre-folds common names when
-// the locale/model map changes, avoiding repeated Unicode normalization on this
-// public search path. Sorting before capping makes broad searches deterministic
+// the active server locale, or whose custom display name
+// (realtime.species.config displayName), contains input. The facade pre-folds
+// common names when the locale/model map changes, avoiding repeated Unicode
+// normalization on this public search path; the few display names are folded
+// once per search. Sorting before capping makes broad searches deterministic
 // despite randomized map iteration.
 func (c *Handler) resolveCommonNameSubstrings(input string) []string {
 	needle := apicore.NormalizeForLookup(strings.TrimSpace(input))
@@ -227,9 +230,17 @@ func (c *Handler) resolveCommonNameSubstrings(input string) []string {
 		return nil
 	}
 
+	displayMatches := c.displayNameKeysMatching(needle)
 	matches := make([]string, 0, 8)
 	for scientific, foldedCommon := range c.loadFoldedCommonNameMap() {
 		if strings.Contains(foldedCommon, needle) {
+			matches = append(matches, scientific)
+			continue
+		}
+		if displayMatches == nil {
+			continue
+		}
+		if _, ok := displayMatches[speciesdisplay.Key(scientific)]; ok {
 			matches = append(matches, scientific)
 		}
 	}
@@ -242,6 +253,21 @@ func (c *Handler) resolveCommonNameSubstrings(input string) []string {
 		matches = matches[:maxSearchSpeciesScientific]
 	}
 	return matches
+}
+
+// displayNameKeysMatching returns the speciesdisplay keys of the species whose
+// custom display name contains the already-folded needle, or nil when none does.
+func (c *Handler) displayNameKeysMatching(needle string) map[string]struct{} {
+	var keys map[string]struct{}
+	for key, name := range c.SpeciesDisplayNames().All() {
+		if strings.Contains(apicore.NormalizeForLookup(name), needle) {
+			if keys == nil {
+				keys = make(map[string]struct{})
+			}
+			keys[key] = struct{}{}
+		}
+	}
+	return keys
 }
 
 // mergeSpeciesScientific combines trusted server matches with the sanitized
