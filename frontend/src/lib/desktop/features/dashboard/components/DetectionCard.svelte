@@ -35,6 +35,7 @@
   import { DEFAULT_PLAYBACK_SPEED } from '$lib/utils/audio';
   import { getPlaybackDefaults } from '$lib/utils/playbackDefaults';
   import { t } from '$lib/i18n';
+  import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
 
   // Read once per card instance, not at module load: cards are recycled via
   // keyed {#each}, so a module-level const would go stale
@@ -232,7 +233,9 @@
         {:else if loader.spectrogramUrl}
           <img
             src={loader.spectrogramUrl}
-            alt={t('components.audio.spectrogramForSpecies', { species: detection.commonName })}
+            alt={t('components.audio.spectrogramForSpecies', {
+              species: localizeSpeciesName(detection.scientificName, detection.commonName),
+            })}
             class="spectrogram-image"
             class:opacity-0={loader.state === 'loading'}
             decoding="async"
@@ -250,7 +253,9 @@
           size="md"
           raw={true}
           cover
-          alt={t('components.audio.spectrogramForSpecies', { species: detection.commonName })}
+          alt={t('components.audio.spectrogramForSpecies', {
+            species: localizeSpeciesName(detection.scientificName, detection.commonName),
+          })}
         />
       </div>
     {:else}

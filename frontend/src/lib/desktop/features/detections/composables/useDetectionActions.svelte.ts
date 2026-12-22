@@ -17,6 +17,7 @@ import type { Detection } from '$lib/types/detection.types';
 import { toastActions } from '$lib/stores/toast';
 import { fetchWithCSRF } from '$lib/utils/api';
 import { t } from '$lib/i18n';
+import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
 import { loggers } from '$lib/utils/logger';
 import { navigation } from '$lib/stores/navigation.svelte';
 import { setDetectionVerification } from '$lib/utils/reviewDetection';
@@ -56,14 +57,16 @@ export function useDetectionActions(options: DetectionActionOptions) {
     // Snapshot at modal-open so the awaited confirm uses a stable value even if
     // the detection prop is swapped by a background refresh.
     const commonName = detection.commonName;
+    // Shown in the dialog text; the API and the exclude list keep the common name.
+    const speciesLabel = localizeSpeciesName(detection.scientificName, commonName);
     const wasExcluded = options.isSpeciesExcluded(commonName);
     confirmModalConfig = {
       title: wasExcluded
-        ? t('dashboard.recentDetections.modals.showSpecies', { species: commonName })
-        : t('dashboard.recentDetections.modals.ignoreSpecies', { species: commonName }),
+        ? t('dashboard.recentDetections.modals.showSpecies', { species: speciesLabel })
+        : t('dashboard.recentDetections.modals.ignoreSpecies', { species: speciesLabel }),
       message: wasExcluded
-        ? t('dashboard.recentDetections.modals.showSpeciesConfirm', { species: commonName })
-        : t('dashboard.recentDetections.modals.ignoreSpeciesConfirm', { species: commonName }),
+        ? t('dashboard.recentDetections.modals.showSpeciesConfirm', { species: speciesLabel })
+        : t('dashboard.recentDetections.modals.ignoreSpeciesConfirm', { species: speciesLabel }),
       confirmLabel: t('common.buttons.confirm'),
       onConfirm: async () => {
         try {
@@ -95,15 +98,15 @@ export function useDetectionActions(options: DetectionActionOptions) {
 
   function handleToggleLock(detection: Detection) {
     const detectionId = detection.id;
-    const commonName = detection.commonName;
+    const speciesLabel = localizeSpeciesName(detection.scientificName, detection.commonName);
     const wasLocked = detection.locked;
     confirmModalConfig = {
       title: wasLocked
         ? t('dashboard.recentDetections.modals.unlockDetection')
         : t('dashboard.recentDetections.modals.lockDetection'),
       message: wasLocked
-        ? t('dashboard.recentDetections.modals.unlockDetectionConfirm', { species: commonName })
-        : t('dashboard.recentDetections.modals.lockDetectionConfirm', { species: commonName }),
+        ? t('dashboard.recentDetections.modals.unlockDetectionConfirm', { species: speciesLabel })
+        : t('dashboard.recentDetections.modals.lockDetectionConfirm', { species: speciesLabel }),
       confirmLabel: t('common.buttons.confirm'),
       onConfirm: async () => {
         try {
@@ -125,11 +128,11 @@ export function useDetectionActions(options: DetectionActionOptions) {
 
   function handleDelete(detection: Detection) {
     const detectionId = detection.id;
-    const commonName = detection.commonName;
+    const speciesLabel = localizeSpeciesName(detection.scientificName, detection.commonName);
     confirmModalConfig = {
-      title: t('dashboard.recentDetections.modals.deleteDetection', { species: commonName }),
+      title: t('dashboard.recentDetections.modals.deleteDetection', { species: speciesLabel }),
       message: t('dashboard.recentDetections.modals.deleteDetectionConfirm', {
-        species: commonName,
+        species: speciesLabel,
       }),
       confirmLabel: t('common.buttons.delete'),
       onConfirm: async () => {

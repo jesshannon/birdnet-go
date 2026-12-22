@@ -12,6 +12,7 @@ import { createSpeciesId, type Species, type SpeciesFrequency } from '$lib/types
 import { t } from '$lib/i18n';
 import { getLogger } from '$lib/utils/logger';
 import { buildAppUrl } from '$lib/utils/urlHelpers';
+import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
 
 import {
   parseAnalyticsParams,
@@ -204,7 +205,12 @@ export function createAnalyticsControls(): AnalyticsControls {
               const count = item.count ?? 0;
               return {
                 id: createSpeciesId(item.scientific_name ?? `species-${index}`),
-                commonName: item.common_name ?? t('common.unknown'),
+                // Shown in the species picker (and matched by its search); the
+                // selection itself is the scientific-name id.
+                commonName: localizeSpeciesName(
+                  item.scientific_name,
+                  item.common_name ?? t('common.unknown')
+                ),
                 scientificName: item.scientific_name ?? t('common.unknown'),
                 frequency: classifyFrequency(count),
                 category: t('analytics.advanced.categories.birds'),
