@@ -2596,6 +2596,10 @@
           },
           "type": "array",
           "description": "List of actions to execute"
+        },
+        "displayname": {
+          "type": "string",
+          "description": "DisplayName is an optional custom name shown for this species in the UI,\nAPI responses and notifications. It changes only what is displayed: the\nspecies' common name, config lookups and filters are unaffected."
         }
       },
       "additionalProperties": false,
