@@ -9,9 +9,10 @@ type RangeFilterSpecies struct {
 	Label               string   `json:"label"`
 	ScientificName      string   `json:"scientificName"`
 	CommonName          string   `json:"commonName"`
-	Score               *float64 `json:"score,omitempty"`      // Nullable - only present when individual scores are available
-	RangeScore          *float64 `json:"rangeScore,omitempty"` // Native geomodel score when Score is a synthetic override sentinel
-	IsSyntheticOverride bool     `json:"-"`                    // Internal display-dedup provenance; never serialized
+	DisplayName         string   `json:"displayName,omitempty"` // User's custom species name (realtime.species.config); commonName is unchanged
+	Score               *float64 `json:"score,omitempty"`       // Nullable - only present when individual scores are available
+	RangeScore          *float64 `json:"rangeScore,omitempty"`  // Native geomodel score when Score is a synthetic override sentinel
+	IsSyntheticOverride bool     `json:"-"`                     // Internal display-dedup provenance; never serialized
 	// HasCustomConfig and IsManuallyIncluded report why a species is in the list:
 	// it is keyed in realtime.species.config, and/or listed in
 	// realtime.species.include. Both are absent-or-true, never explicitly false:
@@ -22,4 +23,13 @@ type RangeFilterSpecies struct {
 	// a definitive "no".
 	HasCustomConfig    *bool `json:"hasCustomConfig,omitempty"`
 	IsManuallyIncluded *bool `json:"isManuallyIncluded,omitempty"`
+}
+
+// FillDisplayNames sets each entry's DisplayName from lookup, which maps a
+// scientific name to the user's custom display name ("" for none). It writes
+// the slice elements in place.
+func FillDisplayNames(species []RangeFilterSpecies, lookup func(scientificName string) string) {
+	for i := range species {
+		species[i].DisplayName = lookup(species[i].ScientificName)
+	}
 }

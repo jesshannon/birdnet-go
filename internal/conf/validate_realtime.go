@@ -6,6 +6,7 @@ import (
 	"math"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/tphakala/birdnet-go/internal/errors"
 	"github.com/tphakala/birdnet-go/internal/logger"
@@ -16,6 +17,10 @@ const (
 	DefaultRealtimeInterval = 15    // Default detection interval in seconds
 	MaxRealtimeInterval     = 86400 // Maximum interval (24 hours)
 )
+
+// MaxSpeciesDisplayNameLength is the longest custom species display name
+// (SpeciesConfig.DisplayName) accepted, in characters.
+const MaxSpeciesDisplayNameLength = 100
 
 // validateRealtimeSettings validates the Realtime-specific settings
 func validateRealtimeSettings(settings *RealtimeSettings) error {
@@ -616,6 +621,16 @@ func validateSpeciesConfigSettings(settings *SpeciesSettings) error {
 				Context("validation_type", "species-config-threshold").
 				Context("species_name", speciesName).
 				Context("threshold", config.Threshold).
+				Build()
+		}
+
+		// Check the custom display name length (counted in characters, not bytes)
+		if n := utf8.RuneCountInString(strings.TrimSpace(config.DisplayName)); n > MaxSpeciesDisplayNameLength {
+			return errors.Newf("species config for '%s': display name must be at most %d characters, got %d", speciesName, MaxSpeciesDisplayNameLength, n).
+				Category(errors.CategoryValidation).
+				Context("validation_type", "species-config-display-name").
+				Context("species_name", speciesName).
+				Context("display_name_length", n).
 				Build()
 		}
 	}

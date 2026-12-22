@@ -1569,6 +1569,11 @@ func validateSpeciesSection(data json.RawMessage) error {
 		if config.Threshold < 0 || config.Threshold > 1 {
 			return fmt.Errorf("species config for '%s': threshold must be between 0 and 1, got %f", speciesName, config.Threshold)
 		}
+
+		// Check the custom display name length (in characters)
+		if n := utf8.RuneCountInString(strings.TrimSpace(config.DisplayName)); n > conf.MaxSpeciesDisplayNameLength {
+			return fmt.Errorf("species config for '%s': display name must be at most %d characters, got %d", speciesName, conf.MaxSpeciesDisplayNameLength, n)
+		}
 	}
 
 	return nil

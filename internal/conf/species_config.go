@@ -5,7 +5,8 @@ import "strings"
 
 // NormalizeSpeciesConfigKeys returns a new map with all keys converted to lowercase.
 // This ensures case-insensitive matching when looking up species configurations.
-// If input is nil, returns an empty map.
+// If input is nil, returns an empty map. Each entry's DisplayName is trimmed
+// of surrounding whitespace.
 //
 // When there are duplicate keys after normalization (e.g., both "bird a" and "Bird A"),
 // the mixed-case key takes precedence over the lowercase key. This is important for
@@ -22,6 +23,7 @@ func NormalizeSpeciesConfigKeys(config map[string]SpeciesConfig) map[string]Spec
 	// These are typically from the existing config
 	for key, value := range config {
 		if key == strings.ToLower(key) {
+			value.DisplayName = strings.TrimSpace(value.DisplayName)
 			normalized[key] = value
 		}
 	}
@@ -31,6 +33,7 @@ func NormalizeSpeciesConfigKeys(config map[string]SpeciesConfig) map[string]Spec
 	for key, value := range config {
 		if key != strings.ToLower(key) {
 			normalizedKey := strings.ToLower(key)
+			value.DisplayName = strings.TrimSpace(value.DisplayName)
 			normalized[normalizedKey] = value
 		}
 	}

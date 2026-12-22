@@ -26,6 +26,8 @@ import (
 	"github.com/tphakala/birdnet-go/internal/observability"
 	"github.com/tphakala/birdnet-go/internal/securefs"
 	"github.com/tphakala/birdnet-go/internal/security/proxytrust"
+	"github.com/tphakala/birdnet-go/internal/speciesdisplay"
+	"github.com/tphakala/birdnet-go/internal/speciesindex"
 	"github.com/tphakala/birdnet-go/internal/suncalc"
 )
 
@@ -137,6 +139,13 @@ type Core struct {
 	// PrivateMode auth gate. Injected by the facade so the exempt allow-list stays
 	// colocated with the domain route-path constants and registrations.
 	privateModeExempt func(method, path string) bool
+
+	// nameSnapshot returns the current species-name index snapshot. Injected by
+	// the facade (SetNameSnapshotSource), which owns the index; nil until then.
+	nameSnapshot atomic.Pointer[func() *speciesindex.Snapshot]
+	// displayNames caches the custom species display names, rebuilt only when
+	// the settings snapshot or the name index changes. See SpeciesDisplayNames.
+	displayNames speciesdisplay.Cache
 }
 
 // ProxyChecker returns the trusted-proxy checker for this controller's current

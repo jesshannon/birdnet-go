@@ -37,6 +37,7 @@ type SSEDetectionData struct {
 	Time           string  `json:"time"` // "14:30:00"
 	ScientificName string  `json:"scientificName"`
 	CommonName     string  `json:"commonName"`
+	DisplayName    string  `json:"displayName,omitempty"` // User's custom species name (realtime.species.config); commonName is unchanged
 	SpeciesCode    string  `json:"speciesCode,omitempty"`
 	Confidence     float64 `json:"confidence"` // No omitempty - 0.0 is a valid confidence value
 
@@ -439,6 +440,7 @@ func (c *Core) BroadcastDetection(note *datastore.Note, birdImage *imageprovider
 	}
 
 	detection := NewSSEDetectionData(note, birdImage)
+	detection.DisplayName = c.SpeciesDisplayName(note.ScientificName)
 
 	// Add species tracking metadata if processor has tracker.
 	// Compare the detection date with the species' first-seen date so the flag

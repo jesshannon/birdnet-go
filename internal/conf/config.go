@@ -966,6 +966,10 @@ type SpeciesConfig struct {
 	Threshold float64         `yaml:"threshold" json:"threshold"` // Confidence threshold
 	Interval  int             `yaml:"interval" json:"interval"`   // Custom interval in seconds (0 = use default)
 	Actions   []SpeciesAction `yaml:"actions" json:"actions"`     // List of actions to execute
+	// DisplayName is an optional custom name shown for this species in the UI,
+	// API responses and notifications. It changes only what is displayed: the
+	// species' common name, config lookups and filters are unaffected.
+	DisplayName string `yaml:"displayname,omitempty" json:"displayName,omitempty"`
 }
 
 // SpeciesSettings contains all species-specific settings.

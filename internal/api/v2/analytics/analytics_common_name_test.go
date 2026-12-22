@@ -13,30 +13,35 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/tphakala/birdnet-go/internal/conf"
 	"github.com/tphakala/birdnet-go/internal/datastore"
+	"github.com/tphakala/birdnet-go/internal/speciesdisplay"
 )
 
 // TestServerChosenSpeciesResponses_CarryCommonName pins #4459: the four analytics payloads that
-// name server-chosen species serialize the datastore's server-resolved common name as "commonName".
+// name server-chosen species serialize the datastore's server-resolved common name as "commonName",
+// plus the user's custom display name as "displayName" when one is configured.
 func TestServerChosenSpeciesResponses_CarryCommonName(t *testing.T) {
 	t.Parallel()
 	const (
 		sci    = "Turdus merula"
 		common = "Common Blackbird"
+		custom = "Blackbird"
 	)
+	names := speciesdisplay.Build(map[string]conf.SpeciesConfig{"turdus merula": {DisplayName: custom}}, nil, "en")
 
 	tests := []struct {
 		name string
 		resp any
 	}{
 		{"species distribution", newSpeciesHourlyDistributionResponse(
-			[]datastore.SpeciesHourlyDistribution{{ScientificName: sci, CommonName: common}})},
+			[]datastore.SpeciesHourlyDistribution{{ScientificName: sci, CommonName: common}}, names)},
 		{"acoustic succession", newAcousticSuccessionResponse(
-			[]datastore.SpeciesHourlyCounts{{ScientificName: sci, CommonName: common}})},
+			[]datastore.SpeciesHourlyCounts{{ScientificName: sci, CommonName: common}}, names)},
 		{"confidence distribution", newConfidenceDistributionResponse(
-			[]datastore.SpeciesConfidenceHistogram{{ScientificName: sci, CommonName: common}})},
+			[]datastore.SpeciesConfidenceHistogram{{ScientificName: sci, CommonName: common}}, names)},
 		{"species phenology", newSpeciesPhenologyResponse(
-			[]datastore.SpeciesPhenologyPoint{{ScientificName: sci, CommonName: common}})},
+			[]datastore.SpeciesPhenologyPoint{{ScientificName: sci, CommonName: common}}, names)},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -48,6 +53,7 @@ func TestServerChosenSpeciesResponses_CarryCommonName(t *testing.T) {
 			require.Len(t, rows, 1)
 			assert.Equal(t, sci, rows[0]["scientificName"])
 			assert.Equal(t, common, rows[0]["commonName"])
+			assert.Equal(t, custom, rows[0]["displayName"])
 		})
 	}
 }

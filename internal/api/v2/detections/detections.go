@@ -165,7 +165,9 @@ type DetectionResponse struct {
 	SpeciesCode    string      `json:"speciesCode"`
 	ScientificName string      `json:"scientificName"`
 	CommonName     string      `json:"commonName"`
-	Confidence     float64     `json:"confidence"`
+	// DisplayName is the user's custom name for the species (realtime.species.config), omitted when none is set; commonName is unchanged.
+	DisplayName string  `json:"displayName,omitempty"`
+	Confidence  float64 `json:"confidence"`
 	// OriginalSpecies is the model's own pick, present once a reviewer has changed the species and also after it was changed back; its confidence is confidence. It is omitted on the legacy database and for a species that was never changed.
 	OriginalSpecies *OriginalSpeciesResponse `json:"originalSpecies,omitempty"`
 	ClipName        string                   `json:"clipName,omitempty"` // Audio clip filename (basename only, no path); empty when no clip exists
@@ -839,6 +841,7 @@ func (c *Handler) resultToDetectionResponse(r *detectionPkg.Result, includeWeath
 		SpeciesCode:    r.Species.Code,
 		ScientificName: r.Species.ScientificName,
 		CommonName:     r.Species.CommonName,
+		DisplayName:    c.SpeciesDisplayName(r.Species.ScientificName),
 		Confidence:     r.Confidence,
 		// ClipName is the per-detection signal the frontend gates audio playback
 		// on. It is basename-stripped to match the SSE privacy contract

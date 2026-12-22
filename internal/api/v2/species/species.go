@@ -131,6 +131,7 @@ func (c *Handler) RegisterRoutes(g *echo.Group) {
 	g.GET("/species/all", c.GetAllSpecies)
 	g.GET("/species/taxonomy", c.GetSpeciesTaxonomy)
 	g.GET("/species/dictionary/:locale", c.ServeSpeciesDictionary)
+	g.GET(speciesDisplayNamesRoute, c.GetSpeciesDisplayNames)
 
 	// RESTful thumbnail endpoint - uses species code from path
 	g.GET("/species/:code/thumbnail", c.GetSpeciesThumbnail)
@@ -165,6 +166,7 @@ const (
 type SpeciesInfo struct {
 	ScientificName string             `json:"scientific_name"`
 	CommonName     string             `json:"common_name"`
+	DisplayName    string             `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); common_name is unchanged
 	Rarity         SpeciesRarityInfo  `json:"rarity,omitzero"`
 	Taxonomy       ebird.TaxonomyTree `json:"taxonomy,omitzero"`
 	Metadata       map[string]any     `json:"metadata,omitempty"`
@@ -277,6 +279,7 @@ func (c *Handler) GetAllSpecies(ctx echo.Context) error {
 	)
 
 	speciesList := buildAllSpeciesList(c.speciesSnapshot().SciToCommon, c.allModelLabels())
+	dto.FillDisplayNames(speciesList, c.SpeciesDisplayNames().Lookup)
 
 	c.LogInfoIfEnabled("All species labels retrieved successfully",
 		logger.Int("count", len(speciesList)),
@@ -519,6 +522,7 @@ func (c *Handler) getSpeciesInfo(ctx context.Context, scientificName string) (*S
 	info := &SpeciesInfo{
 		ScientificName: scientificName,
 		CommonName:     commonName,
+		DisplayName:    c.SpeciesDisplayName(scientificName),
 		Metadata:       make(map[string]any),
 	}
 

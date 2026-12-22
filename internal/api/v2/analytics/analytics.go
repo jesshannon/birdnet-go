@@ -21,6 +21,7 @@ import (
 	"github.com/tphakala/birdnet-go/internal/datastore/v2/entities"
 	"github.com/tphakala/birdnet-go/internal/errors"
 	"github.com/tphakala/birdnet-go/internal/logger"
+	"github.com/tphakala/birdnet-go/internal/speciesdisplay"
 	"github.com/tphakala/birdnet-go/internal/wallclock"
 )
 
@@ -116,6 +117,7 @@ func (c *Handler) logBatchQueryError(msg string, err error, fields ...logger.Fie
 type SpeciesDailySummary struct {
 	ScientificName     string  `json:"scientific_name"`
 	CommonName         string  `json:"common_name"`
+	DisplayName        string  `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); the common name is unchanged
 	SpeciesCode        string  `json:"species_code,omitempty"`
 	Count              int     `json:"count"`
 	HourlyCounts       []int   `json:"hourly_counts"`
@@ -139,6 +141,7 @@ type SpeciesDailySummary struct {
 type SpeciesSummary struct {
 	ScientificName string  `json:"scientific_name"`
 	CommonName     string  `json:"common_name"`
+	DisplayName    string  `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); the common name is unchanged
 	SpeciesCode    string  `json:"species_code,omitempty"`
 	Count          int     `json:"count"`
 	FirstHeard     string  `json:"first_heard,omitempty"`
@@ -159,6 +162,7 @@ type HourlyDistribution struct {
 type NewSpeciesResponse struct {
 	ScientificName string `json:"scientific_name"`
 	CommonName     string `json:"common_name"`
+	DisplayName    string `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); the common name is unchanged
 	FirstHeardDate string `json:"first_heard_date"`
 	ThumbnailURL   string `json:"thumbnail_url,omitempty"`
 	CountInPeriod  int    `json:"count_in_period"` // How many times seen in the query period
@@ -515,6 +519,7 @@ func (c *Handler) updateAggregatedData(aggregatedData map[string]aggregatedBirdI
 
 // buildDailySpeciesSummaryResponse converts aggregated data into the final API response slice.
 func (c *Handler) buildDailySpeciesSummaryResponse(aggregatedData map[string]aggregatedBirdInfo, selectedDate string) ([]SpeciesDailySummary, error) {
+	displayNames := c.SpeciesDisplayNames()
 	// Collect species names with detections
 	scientificNames := collectSpeciesWithDetections(aggregatedData)
 
@@ -536,6 +541,7 @@ func (c *Handler) buildDailySpeciesSummaryResponse(aggregatedData map[string]agg
 		// frontend swaps to the placeholder on a 404 via handleBirdImageError.
 		thumbnailURL := buildThumbnailURL(scientificName)
 		summary := buildSpeciesSummaryFromData(&data, thumbnailURL)
+		summary.DisplayName = displayNames.Lookup(summary.ScientificName)
 		if status, exists := batchSpeciesStatus[scientificName]; exists {
 			applySpeciesStatusToSummary(&summary, &status)
 		}
@@ -702,12 +708,14 @@ func (c *Handler) fetchSpeciesSummaryData(ctx echo.Context, startDate, endDate s
 // convertSummaryDataToResponse converts datastore models to API response
 func (c *Handler) convertSummaryDataToResponse(summaryData []datastore.SpeciesSummaryData) []SpeciesSummary {
 	response := make([]SpeciesSummary, 0, len(summaryData))
+	displayNames := c.SpeciesDisplayNames()
 
 	for i := range summaryData {
 		data := &summaryData[i]
 		response = append(response, SpeciesSummary{
 			ScientificName: data.ScientificName,
 			CommonName:     data.CommonName,
+			DisplayName:    displayNames.Lookup(data.ScientificName),
 			SpeciesCode:    data.SpeciesCode,
 			Count:          data.Count,
 			FirstHeard:     formatTimeIfNotZero(data.FirstSeen),
@@ -1211,18 +1219,20 @@ func (c *Handler) writeActivityHeatmapCSV(ctx echo.Context, data *datastore.Acti
 type speciesHourlyDistributionItem struct {
 	ScientificName string      `json:"scientificName"`
 	CommonName     string      `json:"commonName"`
+	DisplayName    string      `json:"displayName,omitempty"` // User's custom species name (realtime.species.config); the common name is unchanged
 	Buckets        [24]float64 `json:"buckets"`
 	Total          int         `json:"total"`
 }
 
 // newSpeciesHourlyDistributionResponse maps the datastore aggregation onto the wire payload as a
 // JSON array (never null), preserving the descending-volume order.
-func newSpeciesHourlyDistributionResponse(data []datastore.SpeciesHourlyDistribution) []speciesHourlyDistributionItem {
+func newSpeciesHourlyDistributionResponse(data []datastore.SpeciesHourlyDistribution, displayNames speciesdisplay.Names) []speciesHourlyDistributionItem {
 	items := make([]speciesHourlyDistributionItem, 0, len(data))
 	for i := range data {
 		items = append(items, speciesHourlyDistributionItem{
 			ScientificName: data[i].ScientificName,
 			CommonName:     data[i].CommonName,
+			DisplayName:    displayNames.Lookup(data[i].ScientificName),
 			Buckets:        data[i].Buckets,
 			Total:          data[i].Total,
 		})
@@ -1644,7 +1654,7 @@ func (c *Handler) GetSpeciesHourlyDistribution(ctx echo.Context) error {
 		defaultSpeciesRidgelineLimit, maxSpeciesRidgelineLimit,
 		c.DS.GetHourlyDistributionBySpecies,
 		func(data []datastore.SpeciesHourlyDistribution) any {
-			return newSpeciesHourlyDistributionResponse(data)
+			return newSpeciesHourlyDistributionResponse(data, c.SpeciesDisplayNames())
 		},
 	)
 }
@@ -1656,18 +1666,20 @@ func (c *Handler) GetSpeciesHourlyDistribution(ctx echo.Context) error {
 type acousticSuccessionItem struct {
 	ScientificName string  `json:"scientificName"`
 	CommonName     string  `json:"commonName"`
+	DisplayName    string  `json:"displayName,omitempty"` // User's custom species name (realtime.species.config); the common name is unchanged
 	Counts         [24]int `json:"counts"`
 	Total          int     `json:"total"`
 }
 
 // newAcousticSuccessionResponse maps the datastore aggregation onto the wire payload as a JSON array
 // (never null), preserving the descending-volume order.
-func newAcousticSuccessionResponse(data []datastore.SpeciesHourlyCounts) []acousticSuccessionItem {
+func newAcousticSuccessionResponse(data []datastore.SpeciesHourlyCounts, displayNames speciesdisplay.Names) []acousticSuccessionItem {
 	items := make([]acousticSuccessionItem, 0, len(data))
 	for i := range data {
 		items = append(items, acousticSuccessionItem{
 			ScientificName: data[i].ScientificName,
 			CommonName:     data[i].CommonName,
+			DisplayName:    displayNames.Lookup(data[i].ScientificName),
 			Counts:         data[i].Counts,
 			Total:          data[i].Total,
 		})
@@ -1685,7 +1697,9 @@ func (c *Handler) GetAcousticSuccession(ctx echo.Context) error {
 	return serveTopNHourlyChart(c, ctx, "acoustic succession",
 		defaultSpeciesSuccessionLimit, maxSpeciesSuccessionLimit,
 		c.DS.GetAcousticSuccession,
-		func(data []datastore.SpeciesHourlyCounts) any { return newAcousticSuccessionResponse(data) },
+		func(data []datastore.SpeciesHourlyCounts) any {
+			return newAcousticSuccessionResponse(data, c.SpeciesDisplayNames())
+		},
 	)
 }
 
@@ -1696,6 +1710,7 @@ func (c *Handler) GetAcousticSuccession(ctx echo.Context) error {
 type confidenceDistributionItem struct {
 	ScientificName string    `json:"scientificName"`
 	CommonName     string    `json:"commonName"`
+	DisplayName    string    `json:"displayName,omitempty"` // User's custom species name (realtime.species.config); the common name is unchanged
 	Bins           []float64 `json:"bins"`
 	Total          int       `json:"total"`
 }
@@ -1703,7 +1718,7 @@ type confidenceDistributionItem struct {
 // newConfidenceDistributionResponse maps the datastore aggregation onto the wire payload as a JSON
 // array (never null), preserving the descending-volume order. Each species' Bins is emitted as a
 // non-nil array so the client can read it without a null guard.
-func newConfidenceDistributionResponse(data []datastore.SpeciesConfidenceHistogram) []confidenceDistributionItem {
+func newConfidenceDistributionResponse(data []datastore.SpeciesConfidenceHistogram, displayNames speciesdisplay.Names) []confidenceDistributionItem {
 	items := make([]confidenceDistributionItem, 0, len(data))
 	for i := range data {
 		bins := data[i].Bins
@@ -1713,6 +1728,7 @@ func newConfidenceDistributionResponse(data []datastore.SpeciesConfidenceHistogr
 		items = append(items, confidenceDistributionItem{
 			ScientificName: data[i].ScientificName,
 			CommonName:     data[i].CommonName,
+			DisplayName:    displayNames.Lookup(data[i].ScientificName),
 			Bins:           bins,
 			Total:          data[i].Total,
 		})
@@ -1817,7 +1833,7 @@ func (c *Handler) GetConfidenceDistribution(ctx echo.Context) error {
 		logger.String("path", ctx.Request().URL.Path),
 	)
 
-	return ctx.JSON(http.StatusOK, newConfidenceDistributionResponse(data))
+	return ctx.JSON(http.StatusOK, newConfidenceDistributionResponse(data, c.SpeciesDisplayNames()))
 }
 
 // speciesAccumulationItem is one day on the wire payload for the species accumulation curve.
@@ -2131,6 +2147,7 @@ func (c *Handler) GetYearOverYear(ctx echo.Context) error {
 type speciesPhenologyItem struct {
 	ScientificName string `json:"scientificName"`
 	CommonName     string `json:"commonName"`
+	DisplayName    string `json:"displayName,omitempty"` // User's custom species name (realtime.species.config); the common name is unchanged
 	FirstSeen      string `json:"firstSeen"`
 	LastSeen       string `json:"lastSeen"`
 	Count          int    `json:"count"`
@@ -2138,12 +2155,13 @@ type speciesPhenologyItem struct {
 
 // newSpeciesPhenologyResponse maps the datastore aggregation onto the wire payload as a JSON array
 // (never null), one entry per species in arrival order.
-func newSpeciesPhenologyResponse(data []datastore.SpeciesPhenologyPoint) []speciesPhenologyItem {
+func newSpeciesPhenologyResponse(data []datastore.SpeciesPhenologyPoint, displayNames speciesdisplay.Names) []speciesPhenologyItem {
 	items := make([]speciesPhenologyItem, 0, len(data))
 	for i := range data {
 		items = append(items, speciesPhenologyItem{
 			ScientificName: data[i].ScientificName,
 			CommonName:     data[i].CommonName,
+			DisplayName:    displayNames.Lookup(data[i].ScientificName),
 			FirstSeen:      data[i].FirstSeen,
 			LastSeen:       data[i].LastSeen,
 			Count:          data[i].Count,
@@ -2219,7 +2237,7 @@ func (c *Handler) GetSpeciesPhenology(ctx echo.Context) error {
 		logger.String("path", ctx.Request().URL.Path),
 	)
 
-	return ctx.JSON(http.StatusOK, newSpeciesPhenologyResponse(data))
+	return ctx.JSON(http.StatusOK, newSpeciesPhenologyResponse(data, c.SpeciesDisplayNames()))
 }
 
 // GetTimeOfDayDistribution handles GET /api/v2/analytics/time/distribution/hourly
@@ -2351,10 +2369,12 @@ func (c *Handler) validateNewSpeciesDateParams(ctx echo.Context, startDate, endD
 // species the primary provider lacks but a fallback has is honored at request time.
 func (c *Handler) convertNewSpeciesToResponse(newSpeciesData []datastore.NewSpeciesData) []NewSpeciesResponse {
 	response := make([]NewSpeciesResponse, 0, len(newSpeciesData))
+	displayNames := c.SpeciesDisplayNames()
 	for _, data := range newSpeciesData {
 		response = append(response, NewSpeciesResponse{
 			ScientificName: data.ScientificName,
 			CommonName:     data.CommonName,
+			DisplayName:    displayNames.Lookup(data.ScientificName),
 			FirstHeardDate: data.FirstSeenDate,
 			ThumbnailURL:   buildThumbnailURL(data.ScientificName),
 			CountInPeriod:  data.CountInPeriod,

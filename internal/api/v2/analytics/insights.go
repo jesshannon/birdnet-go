@@ -61,6 +61,7 @@ type ExpectedTodayResponse struct {
 type ExpectedSpeciesItem struct {
 	ScientificName string `json:"scientific_name"`
 	CommonName     string `json:"common_name"`
+	DisplayName    string `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); common_name is unchanged
 	YearsSeen      int    `json:"years_seen"`
 	LastSeenDate   string `json:"last_seen_date"`
 	ThumbnailURL   string `json:"thumbnail_url"`
@@ -76,6 +77,7 @@ type ExpectedTodayRegionalResponse struct {
 type RegionalSpeciesItem struct {
 	ScientificName  string `json:"scientific_name"`
 	CommonName      string `json:"common_name"`
+	DisplayName     string `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); common_name is unchanged
 	ObservationDate string `json:"observation_date"`
 	LocationName    string `json:"location_name"`
 }
@@ -92,6 +94,7 @@ type PhantomSpeciesResponse struct {
 type PhantomSpeciesItem struct {
 	ScientificName string  `json:"scientific_name"`
 	CommonName     string  `json:"common_name"`
+	DisplayName    string  `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); common_name is unchanged
 	DetectionCount int64   `json:"detection_count"`
 	AvgConfidence  float64 `json:"avg_confidence"`
 	MaxConfidence  float64 `json:"max_confidence"`
@@ -111,8 +114,9 @@ type DawnChorusResponse struct {
 type DawnChorusItem struct {
 	ScientificName    string `json:"scientific_name"`
 	CommonName        string `json:"common_name"`
-	AvgFirstDetection string `json:"avg_first_detection"` // HH:MM
-	EarliestDetection string `json:"earliest_detection"`  // HH:MM
+	DisplayName       string `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); common_name is unchanged
+	AvgFirstDetection string `json:"avg_first_detection"`    // HH:MM
+	EarliestDetection string `json:"earliest_detection"`     // HH:MM
 	DaysObserved      int    `json:"days_observed"`
 	ThumbnailURL      string `json:"thumbnail_url"`
 }
@@ -129,7 +133,8 @@ type MigrationResponse struct {
 type NewArrivalItem struct {
 	ScientificName string `json:"scientific_name"`
 	CommonName     string `json:"common_name"`
-	FirstDetected  string `json:"first_detected"` // YYYY-MM-DD
+	DisplayName    string `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); common_name is unchanged
+	FirstDetected  string `json:"first_detected"`         // YYYY-MM-DD
 	DetectionCount int64  `json:"detection_count"`
 	ThumbnailURL   string `json:"thumbnail_url"`
 }
@@ -138,7 +143,8 @@ type NewArrivalItem struct {
 type GoneQuietItem struct {
 	ScientificName  string `json:"scientific_name"`
 	CommonName      string `json:"common_name"`
-	LastDetected    string `json:"last_detected"` // YYYY-MM-DD
+	DisplayName     string `json:"display_name,omitempty"` // User's custom species name (realtime.species.config); common_name is unchanged
+	LastDetected    string `json:"last_detected"`          // YYYY-MM-DD
 	DaysSince       int    `json:"days_since"`
 	TotalDetections int64  `json:"total_detections"`
 	ThumbnailURL    string `json:"thumbnail_url"`
@@ -310,6 +316,7 @@ func (c *Handler) getExpectedTodayImpl(ctx echo.Context) error {
 	}
 
 	nameMap := c.loadCommonNameMap()
+	displayNames := c.SpeciesDisplayNames()
 
 	yearSet := make(map[int]struct{})
 	for _, tr := range yearRanges {
@@ -321,6 +328,7 @@ func (c *Handler) getExpectedTodayImpl(ctx echo.Context) error {
 		species = append(species, ExpectedSpeciesItem{
 			ScientificName: r.ScientificName,
 			CommonName:     apicore.ResolveCommonName(nameMap, r.ScientificName),
+			DisplayName:    displayNames.Lookup(r.ScientificName),
 			YearsSeen:      r.YearsSeen,
 			LastSeenDate:   r.LastSeenDate,
 			ThumbnailURL:   buildThumbnailURL(r.ScientificName),
@@ -393,6 +401,7 @@ func (c *Handler) getExpectedTodayRegionalImpl(ctx echo.Context) error {
 
 	seen := make(map[string]struct{})
 	items := make([]RegionalSpeciesItem, 0)
+	displayNames := c.SpeciesDisplayNames()
 	for _, obs := range observations {
 		if _, isLocal := localSet[obs.ScientificName]; isLocal {
 			continue
@@ -404,6 +413,7 @@ func (c *Handler) getExpectedTodayRegionalImpl(ctx echo.Context) error {
 		items = append(items, RegionalSpeciesItem{
 			ScientificName:  obs.ScientificName,
 			CommonName:      obs.CommonName,
+			DisplayName:     displayNames.Lookup(obs.ScientificName),
 			ObservationDate: obs.ObservationDt,
 			LocationName:    obs.LocationName,
 		})
@@ -435,12 +445,14 @@ func (c *Handler) getPhantomSpeciesImpl(ctx echo.Context) error {
 	}
 
 	nameMap := c.loadCommonNameMap()
+	displayNames := c.SpeciesDisplayNames()
 
 	species := make([]PhantomSpeciesItem, 0, len(results))
 	for _, r := range results {
 		species = append(species, PhantomSpeciesItem{
 			ScientificName: r.ScientificName,
 			CommonName:     apicore.ResolveCommonName(nameMap, r.ScientificName),
+			DisplayName:    displayNames.Lookup(r.ScientificName),
 			DetectionCount: r.DetectionCount,
 			AvgConfidence:  r.AvgConfidence,
 			MaxConfidence:  r.MaxConfidence,
@@ -535,6 +547,7 @@ func (c *Handler) getDawnChorusImpl(ctx echo.Context) error {
 	}
 
 	nameMap := c.loadCommonNameMap()
+	displayNames := c.SpeciesDisplayNames()
 
 	items := make([]DawnChorusItem, 0, len(speciesMap))
 	for _, sd := range speciesMap {
@@ -545,6 +558,7 @@ func (c *Handler) getDawnChorusImpl(ctx echo.Context) error {
 		items = append(items, DawnChorusItem{
 			ScientificName:    sd.scientificName,
 			CommonName:        apicore.ResolveCommonName(nameMap, sd.scientificName),
+			DisplayName:       displayNames.Lookup(sd.scientificName),
 			AvgFirstDetection: secondsToTimeString(avgSeconds),
 			EarliestDetection: secondsToTimeString(sd.earliestSeconds),
 			DaysObserved:      sd.daysObserved,
@@ -591,12 +605,14 @@ func (c *Handler) getMigrationImpl(ctx echo.Context) error {
 	}
 
 	nameMap := c.loadCommonNameMap()
+	displayNames := c.SpeciesDisplayNames()
 
 	arrivalItems := make([]NewArrivalItem, 0, len(arrivals))
 	for _, a := range arrivals {
 		arrivalItems = append(arrivalItems, NewArrivalItem{
 			ScientificName: a.ScientificName,
 			CommonName:     apicore.ResolveCommonName(nameMap, a.ScientificName),
+			DisplayName:    displayNames.Lookup(a.ScientificName),
 			FirstDetected:  time.Unix(a.FirstDetected, 0).In(now.Location()).Format(time.DateOnly),
 			DetectionCount: a.DetectionCount,
 			ThumbnailURL:   buildThumbnailURL(a.ScientificName),
@@ -609,6 +625,7 @@ func (c *Handler) getMigrationImpl(ctx echo.Context) error {
 		quietItems = append(quietItems, GoneQuietItem{
 			ScientificName:  q.ScientificName,
 			CommonName:      apicore.ResolveCommonName(nameMap, q.ScientificName),
+			DisplayName:     displayNames.Lookup(q.ScientificName),
 			LastDetected:    lastDate,
 			DaysSince:       daysSince,
 			TotalDetections: q.TotalDetections,

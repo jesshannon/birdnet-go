@@ -30,6 +30,28 @@ func TestLookupSpeciesConfig(t *testing.T) {
 			wantFound:      true,
 		},
 		{
+			// A display name only changes what is shown: the entry is still keyed
+			// and matched by the detection's resolved common name, so its threshold
+			// keeps applying.
+			name: "display name does not affect matching by common name",
+			configMap: map[string]conf.SpeciesConfig{
+				"european robin": {Threshold: 0.5, DisplayName: "Robin"},
+			},
+			commonName:     "European Robin",
+			scientificName: "Erithacus rubecula",
+			wantConfig:     conf.SpeciesConfig{Threshold: 0.5, DisplayName: "Robin"},
+			wantFound:      true,
+		},
+		{
+			name: "display name is not a lookup key",
+			configMap: map[string]conf.SpeciesConfig{
+				"european robin": {Threshold: 0.5, DisplayName: "Robin"},
+			},
+			commonName:     "Robin",
+			scientificName: "Turdus migratorius",
+			wantFound:      false,
+		},
+		{
 			name: "match by scientific name (fallback)",
 			configMap: map[string]conf.SpeciesConfig{
 				"turdus migratorius": {Threshold: 0.75, Interval: 60},

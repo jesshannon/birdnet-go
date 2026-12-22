@@ -56,11 +56,13 @@ type ModelPredictionSetResponse struct {
 // Original marks the model's own pick of a detection whose species a reviewer
 // changed; its confidence is the detection's.
 type PredictionResponse struct {
-	ScientificName string  `json:"scientificName"`
-	CommonName     string  `json:"commonName"`
-	SpeciesCode    string  `json:"speciesCode"`
-	Confidence     float64 `json:"confidence"`
-	Original       bool    `json:"original,omitempty"`
+	ScientificName string `json:"scientificName"`
+	CommonName     string `json:"commonName"`
+	// DisplayName is the user's custom name for the species (realtime.species.config), omitted when none is set; commonName is unchanged.
+	DisplayName string  `json:"displayName,omitempty"`
+	SpeciesCode string  `json:"speciesCode"`
+	Confidence  float64 `json:"confidence"`
+	Original    bool    `json:"original,omitempty"`
 }
 
 // GetDetectionPredictions handles GET /api/v2/detections/:id/predictions. It returns
@@ -107,6 +109,10 @@ func (c *Handler) GetDetectionPredictions(ctx echo.Context) error {
 		ModelPredictions: make([]ModelPredictionSetResponse, 0, 1),
 	}
 	if preds := buildPredictions(r, rows); len(preds) > 0 {
+		displayNames := c.SpeciesDisplayNames()
+		for i := range preds {
+			preds[i].DisplayName = displayNames.Lookup(preds[i].ScientificName)
+		}
 		modelType := r.Model.ModelType
 		if modelType == "" {
 			modelType = defaultModelType

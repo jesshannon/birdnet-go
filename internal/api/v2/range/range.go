@@ -500,6 +500,8 @@ func (c *Handler) GetRangeFilterSpeciesScores(ctx echo.Context) error {
 		speciesList = convertSpeciesScores(speciesScores, birdnetInstance, locale)
 	}
 
+	dto.FillDisplayNames(speciesList, c.SpeciesDisplayNames().Lookup)
+
 	response := RangeFilterScoresResponse{
 		Species:   speciesList,
 		Count:     len(speciesList),
@@ -620,6 +622,8 @@ func (c *Handler) GetRangeFilterSpeciesList(ctx echo.Context) error {
 		orders = []string{}
 	}
 
+	dto.FillDisplayNames(speciesList, c.SpeciesDisplayNames().Lookup)
+
 	response := RangeFilterSpeciesList{
 		Species:     speciesList,
 		Count:       len(speciesList),
@@ -693,6 +697,8 @@ func (c *Handler) TestRangeFilter(ctx echo.Context) error {
 	if speciesList == nil {
 		speciesList = []dto.RangeFilterSpecies{}
 	}
+
+	dto.FillDisplayNames(speciesList, c.SpeciesDisplayNames().Lookup)
 
 	response := RangeFilterTestResponse{
 		Species:      speciesList,

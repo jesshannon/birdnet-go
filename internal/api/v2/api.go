@@ -482,6 +482,10 @@ func NewWithOptions(e *echo.Echo, ds datastore.Interface, settings *conf.Setting
 	// at call time, so the late swap is observed).
 	c.names = speciesindex.New(nil)
 	c.ownsNames = true
+	// The shared core resolves custom species display names through the same
+	// index; the bound method value reads c.names per call, so the late
+	// WithSpeciesIndex swap is observed here too.
+	c.SetNameSnapshotSource(c.loadNameMaps)
 
 	// Construct domain handlers around the shared core. They hold the same
 	// *apicore.Core pointer and register their routes in initRoutes.
