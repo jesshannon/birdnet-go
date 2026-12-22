@@ -13,7 +13,7 @@
   import { t } from '$lib/i18n';
   import type { SpeciesConfig } from '$lib/stores/settings';
   import { normalizeForLookup } from '$lib/utils/speciesNames';
-  import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
+  import { localizeSpeciesCommonName } from '$lib/utils/speciesDisplay';
   import SortableDataTable from '$lib/desktop/components/data/SortableDataTable.svelte';
   import type { Column } from '$lib/desktop/components/data/DataTable.types';
 
@@ -47,6 +47,8 @@
     species: string;
     displayName: string;
     scientificName: string;
+    /** The user's custom display name for the species, or '' when none is set. */
+    customName: string;
     threshold: number;
     interval: number;
     hasActions: boolean;
@@ -54,15 +56,16 @@
 
   let editorOpen = $derived(editingSpecies !== null);
 
-  // localizeSpeciesName reads the dictionary store, so this re-runs on dictionary
+  // localizeSpeciesCommonName reads the dictionary store, so this re-runs on dictionary
   // load and locale switch.
   let rows = $derived.by((): SpeciesConfigRow[] =>
     Object.entries(configs).map(([species, config]) => {
       const scientificName = scientificNameMap.get(normalizeForLookup(species)) ?? '';
       return {
         species,
-        displayName: localizeSpeciesName(scientificName || undefined, species),
+        displayName: localizeSpeciesCommonName(scientificName || undefined, species),
         scientificName,
+        customName: config.displayName?.trim() ?? '',
         threshold: config.threshold ?? 0,
         interval: config.interval ?? 0,
         hasActions: (config.actions?.length ?? 0) > 0,
@@ -84,6 +87,13 @@
       header: t('settings.species.customConfiguration.table.columnScientificName'),
       sortable: true,
       sortValue: item => item.scientificName,
+      defaultDirection: 'asc',
+    },
+    {
+      key: 'customName',
+      header: t('settings.species.customConfiguration.labels.displayName'),
+      sortable: true,
+      sortValue: item => item.customName,
       defaultDirection: 'asc',
     },
     {
@@ -119,7 +129,7 @@
   ]);
 
   function searchAccessor(item: SpeciesConfigRow): string {
-    return `${item.displayName} ${item.species} ${item.scientificName}`;
+    return `${item.displayName} ${item.species} ${item.scientificName} ${item.customName}`;
   }
 
   function rowClass(item: SpeciesConfigRow): string {
@@ -205,6 +215,14 @@
     {:else if column.key === 'scientificName'}
       {#if item.scientificName}
         <span class="text-xs text-muted italic">{item.scientificName}</span>
+      {/if}
+    {:else if column.key === 'customName'}
+      {#if item.customName}
+        <span class="text-sm text-[var(--color-base-content)]">{item.customName}</span>
+      {:else}
+        <span class="text-xs text-muted">
+          {t('settings.species.customConfiguration.table.noDisplayName')}
+        </span>
       {/if}
     {:else if column.key === 'threshold'}
       <div class="flex items-center gap-2">

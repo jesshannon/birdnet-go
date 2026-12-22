@@ -4574,6 +4574,7 @@
           "intro": "Configure species-specific settings:",
           "threshold": "Threshold: Minimum confidence score (0-1) required for detection",
           "interval": "Interval: Minimum time in seconds between detections of the same species (0 = use global default)",
+          "displayName": "Display name: Optional name shown for this species across the interface instead of its common name. Thresholds and filters still match the species name.",
           "actions": "Actions: Custom commands to execute when this species is detected"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Threshold",
           "interval": "Interval",
           "intervalSeconds": "Interval (s)",
+          "displayName": "Display name",
           "addButton": "Add"
         },
         "noConfigurationsMessage": "No custom species configurations added",
@@ -4609,6 +4611,7 @@
         "editing": "Editing: {species}",
         "configuredCount": "{count} configured",
         "searchPlaceholder": "Type to search...",
+        "displayNamePlaceholder": "Same as the species name",
         "saving": "Saving...",
         "save": "Save",
         "cancel": "Cancel",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Default",
           "intervalDefaultTooltip": "0 = use the global default interval",
           "noActions": "None",
+          "noDisplayName": "None",
           "searchPlaceholder": "Search species...",
           "noResults": "No matching configurations",
           "editDisabledReason": "Save or close the current editor before editing another species",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonyms",
         "description": "Map BirdNET scientific names to their updated equivalents in newer taxonomy. Used only as a fallback when looking up bird photos from Wikipedia and AviCommons; does not rename species in detections or on the dashboard.",
-        "helpText": "To change how a species is named in the UI, edit your BirdNET labels file (the \"Label Path\" setting under Main settings).",
+        "helpText": "To change how a species is named in the UI, give it a display name on the Custom tab.",
         "birdnetName": "BirdNET Name",
         "updatedName": "Updated Scientific Name",
         "addButton": "Add Synonym",

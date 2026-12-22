@@ -4574,6 +4574,7 @@
           "intro": "Configure configurações específicas da espécie:",
           "threshold": "Limiar: Pontuação mínima de confiança (0-1) necessária para detecção",
           "interval": "Intervalo: Tempo mínimo em segundos entre detecções da mesma espécie (0 = usar padrão global)",
+          "displayName": "Nome de exibição: Nome opcional mostrado para esta espécie em toda a interface em vez do nome comum. Os limiares e filtros continuam a usar o nome da espécie.",
           "actions": "Ações: Comandos personalizados a executar quando esta espécie for detectada"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Limiar",
           "interval": "Intervalo",
           "intervalSeconds": "Intervalo (seg)",
+          "displayName": "Nome de exibição",
           "addButton": "Adicionar"
         },
         "noConfigurationsMessage": "Nenhuma configuração personalizada de espécie adicionada",
@@ -4609,6 +4611,7 @@
         "editing": "Editando: {species}",
         "configuredCount": "{count} configurado(s)",
         "searchPlaceholder": "Digite para pesquisar...",
+        "displayNamePlaceholder": "Igual ao nome da espécie",
         "saving": "Salvando...",
         "save": "Salvar",
         "cancel": "Cancelar",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Padrão",
           "intervalDefaultTooltip": "0 = usar o intervalo padrão global",
           "noActions": "Nenhum",
+          "noDisplayName": "Nenhum",
           "searchPlaceholder": "Pesquisar espécies...",
           "noResults": "Nenhuma configuração correspondente",
           "editDisabledReason": "Salve ou feche o editor atual antes de editar outra espécie",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Sinônimos",
         "description": "Associe nomes científicos do BirdNET aos seus equivalentes atualizados em taxonomia mais recente. Usado apenas como alternativa ao buscar fotos de aves na Wikipedia e no AviCommons; não renomeia espécies nas detecções nem no painel.",
-        "helpText": "Para alterar como uma espécie aparece na interface, edite seu arquivo de rótulos do BirdNET (configuração \"Caminho dos rótulos\" nas configurações principais).",
+        "helpText": "Para alterar como uma espécie aparece na interface, atribua-lhe um nome de exibição no separador \"Personal.\".",
         "birdnetName": "Nome BirdNET",
         "updatedName": "Nome científico atualizado",
         "addButton": "Adicionar sinônimo",

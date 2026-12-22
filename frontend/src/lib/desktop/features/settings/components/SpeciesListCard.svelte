@@ -41,7 +41,7 @@
     optionId,
   } from '$lib/desktop/components/forms/SelectDropdown.highlight';
   import { resolveSpeciesDisplayNames, type SpeciesNameMaps } from '$lib/utils/speciesNames';
-  import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
+  import { localizeSpeciesCommonName } from '$lib/utils/speciesDisplay';
   import { resolveCommonToScientificUnique } from '$lib/stores/speciesDictionary.svelte';
   import SettingsGroupLabel from './SettingsGroupLabel.svelte';
   import {
@@ -138,7 +138,7 @@
 
   // Resolve a stored value to its display pair, with the common name localized to
   // the visitor's UI locale (layered on top of the server-locale resolution).
-  // Reads the dictionary store via localizeSpeciesName, so callers must invoke it
+  // Reads the dictionary store via localizeSpeciesCommonName, so callers must invoke it
   // inside a reactive context to re-run on locale change.
   function localizedDisplay(storedValue: string): {
     displayCommonName: string;
@@ -146,7 +146,7 @@
   } {
     const resolved = resolveSpeciesDisplayNames(storedValue, nameMaps);
     return {
-      displayCommonName: localizeSpeciesName(
+      displayCommonName: localizeSpeciesCommonName(
         resolved.displayScientificName || undefined,
         resolved.displayCommonName
       ),

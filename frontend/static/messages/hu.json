@@ -4574,6 +4574,7 @@
           "intro": "Fajspecifikus beállítások konfigurálása:",
           "threshold": "Küszöbérték: Minimális megbízhatósági pontszám (0-1) az észleléshez",
           "interval": "Intervallum: Minimális idő másodpercekben az azonos faj egymást követő észlelései között (0 = globális alapértelmezett használata)",
+          "displayName": "Megjelenített név: Nem kötelező név, amely a faj köznapi neve helyett jelenik meg a teljes felületen. A küszöbértékek és szűrők továbbra is a faj nevét használják.",
           "actions": "Műveletek: Egyedi parancsok végrehajtása, amikor ez a faj észlelésre kerül"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Küszöbérték",
           "interval": "Intervallum",
           "intervalSeconds": "Intervallum (mp)",
+          "displayName": "Megjelenített név",
           "addButton": "Hozzáadás"
         },
         "noConfigurationsMessage": "Nincs egyedi faj konfiguráció hozzáadva",
@@ -4609,6 +4611,7 @@
         "editing": "Szerkesztés: {species}",
         "configuredCount": "{count} konfigurálva",
         "searchPlaceholder": "Gépeljen a kereséshez...",
+        "displayNamePlaceholder": "Megegyezik a faj nevével",
         "saving": "Mentés...",
         "save": "Mentés",
         "cancel": "Mégse",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Alapértelmezett",
           "intervalDefaultTooltip": "0 = globális alapértelmezett intervallum használata",
           "noActions": "Nincs",
+          "noDisplayName": "Nincs",
           "searchPlaceholder": "Fajok keresése...",
           "noResults": "Nincs megfelelő konfiguráció",
           "editDisabledReason": "Mentse el vagy zárja be a jelenlegi szerkesztőt egy másik faj szerkesztése előtt",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Szinonimák",
         "description": "Rendelje hozzá a BirdNET tudományos fajneveit újabb taxonómia szerinti megfelelőikhez. Csak tartalékként használatos a madárképek Wikipédiáról és AviCommonsról való lekérésekor; nem nevezi át a fajokat az észlelésekben vagy az irányítópulton.",
-        "helpText": "Ha módosítani szeretné egy faj felületen megjelenő nevét, szerkessze a BirdNET címkefájlját (a „Címke útvonal” beállítás a fő beállítások között).",
+        "helpText": "Ha módosítani szeretné egy faj felületen megjelenő nevét, adjon meg neki megjelenített nevet az „Egyedi” lapon.",
         "birdnetName": "BirdNET név",
         "updatedName": "Frissített tudományos név",
         "addButton": "Szinonima hozzáadása",

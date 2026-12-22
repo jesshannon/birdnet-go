@@ -106,7 +106,7 @@
   import { api } from '$lib/utils/api';
   import { type AudioDevice } from '$lib/utils/audioDevices';
   import { normalizeForLookup } from '$lib/utils/speciesNames';
-  import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
+  import { localizeSpeciesCommonName } from '$lib/utils/speciesDisplay';
 
   const logger = loggers.audio;
 
@@ -437,7 +437,7 @@
   // Resolve a stored extended-capture value to its visitor-locale label. Taxonomy
   // group rows (genus/family/order) fall through to their verbatim value.
   function localizeSpeciesLabel(value: string): string {
-    return localizeSpeciesName(speciesScientificMap.get(normalizeForLookup(value)), value);
+    return localizeSpeciesCommonName(speciesScientificMap.get(normalizeForLookup(value)), value);
   }
 
   $effect(() => {

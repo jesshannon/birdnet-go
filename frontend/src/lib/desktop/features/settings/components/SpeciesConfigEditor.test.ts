@@ -33,6 +33,7 @@ const SAVE_BUTTON = 'settings.species.customConfiguration.save';
 
 interface RenderOpts {
   actions?: Action[];
+  displayName?: string;
   predictions?: string[];
   localizeLabel?: (_value: string) => string;
 }
@@ -42,7 +43,12 @@ function renderEditor(opts: RenderOpts = {}) {
   const result = render(SpeciesConfigEditor, {
     props: {
       species: 'barn owl', // existing canonical config key (lowercased)
-      config: { threshold: 0.5, interval: 0, actions: opts.actions ?? [] },
+      config: {
+        threshold: 0.5,
+        interval: 0,
+        actions: opts.actions ?? [],
+        ...(opts.displayName !== undefined ? { displayName: opts.displayName } : {}),
+      },
       predictions: opts.predictions ?? ['Barn Owl', 'Tawny Owl'],
       localizeLabel: opts.localizeLabel ?? fiLocalize,
       onSave,
@@ -206,5 +212,67 @@ describe('SpeciesConfigEditor unsaved-changes guard', () => {
     await user.type(field, '{Backspace}');
     expect(field).toHaveValue('Tornipöllö');
     expect(unsavedChanges.blocks(OTHER_TAB, HERE)).toBe(false);
+  });
+});
+
+describe('SpeciesConfigEditor display name', () => {
+  const DISPLAY_NAME_LABEL = 'settings.species.customConfiguration.labels.displayName';
+  const PAGE = ['', 'ui', 'settings', 'species'].join('/');
+  const HERE: NavigationTarget = { path: PAGE, search: '?tab=config' };
+  const OTHER_TAB: NavigationTarget = { path: PAGE, search: '?tab=filters' };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    unsavedChanges.resetForTesting();
+  });
+
+  it('saves a trimmed display name without changing the canonical key', async () => {
+    const user = userEvent.setup();
+    const { onSave } = renderEditor();
+
+    await user.type(screen.getByLabelText(DISPLAY_NAME_LABEL), '  Owl  ');
+    await fireEvent.click(screen.getByRole('button', { name: SAVE_BUTTON }));
+
+    expect(onSave).toHaveBeenCalledTimes(1);
+    expect(onSave.mock.calls[0][0]).toMatchObject({ species: 'barn owl', displayName: 'Owl' });
+  });
+
+  it('omits the display name when the field is blank', async () => {
+    const { onSave } = renderEditor();
+
+    await fireEvent.click(screen.getByRole('button', { name: SAVE_BUTTON }));
+
+    expect(onSave.mock.calls[0][0]).not.toHaveProperty('displayName');
+  });
+
+  it('shows the existing display name and drops it when cleared', async () => {
+    const user = userEvent.setup();
+    const { onSave } = renderEditor({ displayName: 'Ghost owl' });
+    const field = screen.getByLabelText(DISPLAY_NAME_LABEL);
+    expect(field).toHaveValue('Ghost owl');
+
+    await user.clear(field);
+    await fireEvent.click(screen.getByRole('button', { name: SAVE_BUTTON }));
+
+    expect(onSave.mock.calls[0][0]).not.toHaveProperty('displayName');
+  });
+
+  it('limits the field length and links its help text', () => {
+    renderEditor();
+    const field = screen.getByLabelText(DISPLAY_NAME_LABEL);
+    expect(field).toHaveAttribute('maxlength', '100');
+    expect(field).toHaveAttribute('aria-describedby');
+  });
+
+  it('counts a display name edit as an unsaved change', async () => {
+    const user = userEvent.setup();
+    renderEditor();
+
+    await user.type(screen.getByLabelText(DISPLAY_NAME_LABEL), 'Owl');
+
+    expect(unsavedChanges.blocks(OTHER_TAB, HERE)).toBe(true);
   });
 });

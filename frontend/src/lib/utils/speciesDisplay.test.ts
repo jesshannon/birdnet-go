@@ -1,17 +1,45 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { localizeSpeciesName } from './speciesDisplay';
+import { localizeSpeciesCommonName, localizeSpeciesName } from './speciesDisplay';
 import { localizeScientific } from '$lib/stores/speciesDictionary.svelte';
+import { getSpeciesDisplayName } from '$lib/stores/speciesDisplayNames.svelte';
 
 // Mock the dictionary store so we control forward lookups per test.
 vi.mock('$lib/stores/speciesDictionary.svelte', () => ({
   localizeScientific: vi.fn(),
 }));
 
+// Mock the custom display-name store; by default no species has a custom name.
+vi.mock('$lib/stores/speciesDisplayNames.svelte', () => ({
+  getSpeciesDisplayName: vi.fn(() => undefined),
+}));
+
 const mockedLocalizeScientific = vi.mocked(localizeScientific);
+const mockedGetSpeciesDisplayName = vi.mocked(getSpeciesDisplayName);
 
 describe('localizeSpeciesName', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockedGetSpeciesDisplayName.mockReset();
+    mockedGetSpeciesDisplayName.mockImplementation(() => undefined);
+  });
+
+  it('returns the custom display name first when one is set', () => {
+    mockedGetSpeciesDisplayName.mockImplementation(sci =>
+      sci === 'Erithacus rubecula' ? 'Robin' : undefined
+    );
+    mockedLocalizeScientific.mockReturnValue('Punarinta');
+
+    expect(localizeSpeciesName('Erithacus rubecula', 'European Robin')).toBe('Robin');
+    expect(mockedLocalizeScientific).not.toHaveBeenCalled();
+  });
+
+  it('ignores the custom display name in localizeSpeciesCommonName', () => {
+    mockedGetSpeciesDisplayName.mockImplementation(() => 'Robin');
+    mockedLocalizeScientific.mockReturnValue(undefined);
+
+    expect(localizeSpeciesCommonName('Erithacus rubecula', 'European Robin')).toBe(
+      'European Robin'
+    );
   });
 
   it('returns the dictionary hit when the scientific name is found (dictionary wins)', () => {

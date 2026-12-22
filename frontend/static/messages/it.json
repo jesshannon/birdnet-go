@@ -4574,6 +4574,7 @@
           "intro": "Configura impostazioni specifiche per specie:",
           "threshold": "Soglia: Punteggio confidenza minimo (0-1) richiesto per rilevamento",
           "interval": "Intervallo: Tempo minimo in secondi tra rilevamenti della stessa specie (0 = usa default globale)",
+          "displayName": "Nome visualizzato: nome facoltativo mostrato per questa specie in tutta l'interfaccia al posto del nome comune. Soglie e filtri usano comunque il nome della specie.",
           "actions": "Azioni: Comandi personalizzati da eseguire quando questa specie viene rilevata"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Soglia",
           "interval": "Intervallo",
           "intervalSeconds": "Intervallo (s)",
+          "displayName": "Nome visualizzato",
           "addButton": "Aggiungi"
         },
         "noConfigurationsMessage": "Nessuna configurazione specie personalizzata aggiunta",
@@ -4609,6 +4611,7 @@
         "editing": "Modifica: {species}",
         "configuredCount": "{count} configurato",
         "searchPlaceholder": "Digita per cercare...",
+        "displayNamePlaceholder": "Uguale al nome della specie",
         "saving": "Salvataggio...",
         "save": "Salva",
         "cancel": "Annulla",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Predefinito",
           "intervalDefaultTooltip": "0 = usa l'intervallo predefinito globale",
           "noActions": "Nessuno",
+          "noDisplayName": "Nessuno",
           "searchPlaceholder": "Cerca specie...",
           "noResults": "Nessuna configurazione corrispondente",
           "editDisabledReason": "Salva o chiudi l'editor corrente prima di modificare un'altra specie",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Sinonimi",
         "description": "Associa i nomi scientifici BirdNET ai corrispettivi aggiornati in una tassonomia più recente. Utilizzato solo come alternativa nel recupero delle foto degli uccelli da Wikipedia e AviCommons; non rinomina le specie nei rilevamenti né nella dashboard.",
-        "helpText": "Per modificare il nome con cui una specie appare nell'interfaccia, modifica il tuo file di etichette BirdNET (impostazione \"Percorso Etichette\" nelle impostazioni principali).",
+        "helpText": "Per modificare il nome con cui una specie appare nell'interfaccia, assegnale un nome visualizzato nella scheda \"Personalizzato\".",
         "birdnetName": "Nome BirdNET",
         "updatedName": "Nome scientifico aggiornato",
         "addButton": "Aggiungi sinonimo",

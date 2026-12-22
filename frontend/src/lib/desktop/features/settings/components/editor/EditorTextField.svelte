@@ -25,6 +25,8 @@
     disabled?: boolean;
     helpText?: string;
     id?: string;
+    /** Maximum number of characters for a text field. */
+    maxlength?: number;
   }
 
   let {
@@ -39,6 +41,7 @@
     disabled = false,
     helpText = '',
     id,
+    maxlength,
   }: Props = $props();
 
   const idSuffix = generateId();
@@ -81,6 +84,7 @@
     {min}
     {max}
     {step}
+    {maxlength}
     bind:value
     onchange={handleChange}
     aria-describedby={helpId}

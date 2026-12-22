@@ -16,6 +16,11 @@
     PER_VISITOR_SPECIES_LOCALE_ENABLED,
   } from './lib/stores/speciesDictionary.svelte';
   import {
+    displayNameSignature,
+    loadSpeciesDisplayNames,
+    refetchOnDisplayNameChange,
+  } from './lib/stores/speciesDisplayNames.svelte';
+  import {
     appState,
     initApp,
     MAX_RETRIES,
@@ -30,7 +35,8 @@
   // dynamic import below) used to type the dynamic component precisely instead of `any`.
   import type GenericErrorPageComponent from './lib/desktop/views/GenericErrorPage.svelte';
   import { resolveSettingsAlias } from './lib/utils/settingsAlias';
-  import { settingsActions } from './lib/stores/settings.js';
+  import { settingsActions, settingsStore } from './lib/stores/settings.js';
+  import { derived } from 'svelte/store';
   import { activateWatchdog } from './lib/stores/connectionState.svelte';
   import WizardDialog from './lib/desktop/features/wizard/WizardDialog.svelte';
   import {
@@ -792,6 +798,18 @@
     loadDictionary(locale).catch(err => {
       logger.error('Failed to load species dictionary', err, { locale });
     });
+  });
+
+  // Custom species display names (realtime.species.config displayName) feed
+  // localizeSpeciesName everywhere a species is named. Load them once the app
+  // config (and its CSRF token) is ready, then refetch whenever a settings save
+  // changes them so renames show without a reload.
+  $effect(() => {
+    if (!appState.initialized) return;
+    void loadSpeciesDisplayNames();
+    return refetchOnDisplayNameChange(
+      derived(settingsStore, $s => displayNameSignature($s.originalData.realtime?.species?.config))
+    );
   });
 
   // Use $effect for browser back/forward navigation with automatic cleanup

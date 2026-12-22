@@ -4574,6 +4574,7 @@
           "intro": "Configurez des paramètres spécifiques aux espèces :",
           "threshold": "Seuil : Score de confiance minimum (0-1) requis pour la détection",
           "interval": "Intervalle : Temps minimum en secondes entre les détections de la même espèce (0 = utiliser la valeur par défaut globale)",
+          "displayName": "Nom d'affichage : nom facultatif affiché pour cette espèce dans toute l'interface à la place de son nom commun. Les seuils et les filtres utilisent toujours le nom de l'espèce.",
           "actions": "Actions : Commandes personnalisées à exécuter lorsque cette espèce est détectée"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Seuil",
           "interval": "Intervalle",
           "intervalSeconds": "Intervalle (sec)",
+          "displayName": "Nom d'affichage",
           "addButton": "Ajouter"
         },
         "noConfigurationsMessage": "Aucune configuration d'espèce personnalisée ajoutée",
@@ -4609,6 +4611,7 @@
         "editing": "Modification : {species}",
         "configuredCount": "{count} configurées",
         "searchPlaceholder": "Tapez pour rechercher...",
+        "displayNamePlaceholder": "Identique au nom de l'espèce",
         "saving": "Enregistrement...",
         "save": "Enregistrer",
         "cancel": "Annuler",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Par défaut",
           "intervalDefaultTooltip": "0 = utiliser l'intervalle par défaut global",
           "noActions": "Aucun",
+          "noDisplayName": "Aucun",
           "searchPlaceholder": "Rechercher des espèces...",
           "noResults": "Aucune configuration correspondante",
           "editDisabledReason": "Enregistrez ou fermez l'éditeur actuel avant de modifier une autre espèce",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonymes",
         "description": "Associez les noms scientifiques BirdNET à leurs équivalents mis à jour dans une taxonomie récente. Utilisé uniquement comme solution de secours lors de la recherche de photos d'oiseaux sur Wikipedia et AviCommons ; ne renomme pas les espèces dans les détections ni sur le tableau de bord.",
-        "helpText": "Pour modifier le nom affiché d'une espèce dans l'interface, modifiez votre fichier d'étiquettes BirdNET (paramètre « Chemin des étiquettes » dans les paramètres principaux).",
+        "helpText": "Pour modifier le nom affiché d'une espèce dans l'interface, donnez-lui un nom d'affichage dans l'onglet « Personnel. ».",
         "birdnetName": "Nom BirdNET",
         "updatedName": "Nom scientifique mis à jour",
         "addButton": "Ajouter un synonyme",

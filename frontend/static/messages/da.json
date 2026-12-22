@@ -4574,6 +4574,7 @@
           "intro": "Konfigurer artsspecifikke indstillinger:",
           "threshold": "Tærskel: Minimum tillidsscore (0-1) påkrævet for registrering",
           "interval": "Interval: Minimum tid i sekunder mellem registreringer af samme art (0 = brug global standard)",
+          "displayName": "Visningsnavn: Valgfrit navn, der vises for arten i hele brugerfladen i stedet for dens almindelige navn. Tærskler og filtre bruger stadig artens navn.",
           "actions": "Handlinger: Brugerdefinerede kommandoer, der udføres, når denne art registreres"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Tærskel",
           "interval": "Interval",
           "intervalSeconds": "Interval (s)",
+          "displayName": "Visningsnavn",
           "addButton": "Tilføj"
         },
         "noConfigurationsMessage": "Ingen brugerdefinerede artskonfigurationer tilføjet",
@@ -4609,6 +4611,7 @@
         "editing": "Redigerer: {species}",
         "configuredCount": "{count} konfigureret",
         "searchPlaceholder": "Skriv for at søge...",
+        "displayNamePlaceholder": "Samme som artens navn",
         "saving": "Gemmer...",
         "save": "Gem",
         "cancel": "Annuller",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Standard",
           "intervalDefaultTooltip": "0 = brug det globale standardinterval",
           "noActions": "Ingen",
+          "noDisplayName": "Intet",
           "searchPlaceholder": "Søg arter...",
           "noResults": "Ingen matchende konfigurationer",
           "editDisabledReason": "Gem eller luk den aktuelle editor, før du redigerer en anden art",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonymer",
         "description": "Knyt BirdNETs videnskabelige artsnavne til deres opdaterede modstykker i nyere taksonomi. Bruges kun som reserve ved opslag af fuglebilleder fra Wikipedia og AviCommons; omdøber ikke arter i detektioner eller på dashboardet.",
-        "helpText": "For at ændre hvordan en art vises i brugerfladen skal du redigere din BirdNET-etiketfil (indstillingen \"Labelsti\" under Hovedindstillinger).",
+        "helpText": "For at ændre hvordan en art vises i brugerfladen skal du give den et visningsnavn på fanen \"Brugerdefineret\".",
         "birdnetName": "BirdNET-navn",
         "updatedName": "Opdateret videnskabeligt navn",
         "addButton": "Tilføj synonym",

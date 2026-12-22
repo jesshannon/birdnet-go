@@ -76,7 +76,7 @@
     normalizeForLookup,
     type SpeciesNameMaps,
   } from '$lib/utils/speciesNames';
-  import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
+  import { localizeSpeciesCommonName } from '$lib/utils/speciesDisplay';
   import {
     rankPredictions,
     toLocalizedPredictions,
@@ -988,7 +988,7 @@
     const scientific = speciesNameMaps.scientificToCommon.has(lower)
       ? value
       : speciesNameMaps.commonToScientific.get(lower);
-    return localizeSpeciesName(scientific, value);
+    return localizeSpeciesCommonName(scientific, value);
   }
 
   // Maximum predictions surfaced per picker. The source list is the full global
@@ -1155,8 +1155,9 @@
       parameters: string[];
       executeDefaults: boolean;
     }[];
+    displayName?: string;
   }) {
-    const { species, threshold, interval, actions } = payload;
+    const { species, threshold, interval, actions, displayName } = payload;
     if (!species) return;
 
     let updatedConfig = { ...settings.config };
@@ -1192,7 +1193,12 @@
     }
 
     // eslint-disable-next-line security/detect-object-injection -- species is controlled component state
-    updatedConfig[species] = { threshold, interval, actions };
+    updatedConfig[species] = {
+      threshold,
+      interval,
+      actions,
+      ...(displayName ? { displayName } : {}),
+    };
 
     try {
       settingsActions.updateSection('realtime', {

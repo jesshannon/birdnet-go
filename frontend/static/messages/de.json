@@ -4574,6 +4574,7 @@
           "intro": "Konfigurieren Sie artenspezifische Einstellungen:",
           "threshold": "Schwellenwert: Minimaler Konfidenzwert (0-1) für die Erkennung erforderlich",
           "interval": "Intervall: Mindestzeit in Sekunden zwischen Erkennungen derselben Art (0 = globalen Standardwert verwenden)",
+          "displayName": "Anzeigename: Optionaler Name, der für diese Art in der gesamten Oberfläche statt ihres gewöhnlichen Namens angezeigt wird. Schwellenwerte und Filter verwenden weiterhin den Artnamen.",
           "actions": "Aktionen: Benutzerdefinierte Befehle, die ausgeführt werden, wenn diese Art erkannt wird"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Schwellenwert",
           "interval": "Intervall",
           "intervalSeconds": "Intervall (Sek.)",
+          "displayName": "Anzeigename",
           "addButton": "Hinzufügen"
         },
         "noConfigurationsMessage": "Keine benutzerdefinierten Artenkonfigurationen hinzugefügt",
@@ -4609,6 +4611,7 @@
         "editing": "Bearbeiten: {species}",
         "configuredCount": "{count} konfiguriert",
         "searchPlaceholder": "Zum Suchen eingeben...",
+        "displayNamePlaceholder": "Wie der Artname",
         "saving": "Speichern...",
         "save": "Speichern",
         "cancel": "Abbrechen",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Standard",
           "intervalDefaultTooltip": "0 = globales Standardintervall verwenden",
           "noActions": "Keines",
+          "noDisplayName": "Keiner",
           "searchPlaceholder": "Arten suchen...",
           "noResults": "Keine passenden Konfigurationen",
           "editDisabledReason": "Speichern oder schließen Sie den aktuellen Editor, bevor Sie eine andere Art bearbeiten",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonyme",
         "description": "Ordnen Sie wissenschaftliche BirdNET-Namen ihren aktualisierten Entsprechungen in einer neueren Taxonomie zu. Wird nur als Fallback beim Abrufen von Vogelbildern von Wikipedia und AviCommons verwendet; benennt Arten weder in Erkennungen noch im Dashboard um.",
-        "helpText": "Um den in der Oberfläche angezeigten Namen einer Art zu ändern, bearbeiten Sie Ihre BirdNET-Labeldatei (Einstellung \"Label-Pfad\" unter Haupteinstellungen).",
+        "helpText": "Um den in der Oberfläche angezeigten Namen einer Art zu ändern, gib ihr auf dem Tab „Benutzer.“ einen Anzeigenamen.",
         "birdnetName": "BirdNET-Name",
         "updatedName": "Aktualisierter wissenschaftlicher Name",
         "addButton": "Synonym hinzufügen",

@@ -4574,6 +4574,7 @@
           "intro": "Konfiguruj ustawienia specyficzne dla gatunków:",
           "threshold": "Próg: Minimalny wynik pewności (0-1) wymagany do detekcji",
           "interval": "Interwał: Minimalny czas w sekundach między detekcjami tego samego gatunku (0 = użyj globalnego domyślnego)",
+          "displayName": "Nazwa wyświetlana: Opcjonalna nazwa pokazywana dla tego gatunku w całym interfejsie zamiast jego nazwy zwyczajowej. Progi i filtry nadal używają nazwy gatunku.",
           "actions": "Akcje: Niestandardowe polecenia do wykonania po wykryciu tego gatunku"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Próg",
           "interval": "Interwał",
           "intervalSeconds": "Interwał (sek)",
+          "displayName": "Nazwa wyświetlana",
           "addButton": "Dodaj"
         },
         "noConfigurationsMessage": "Nie dodano niestandardowych konfiguracji gatunków",
@@ -4609,6 +4611,7 @@
         "editing": "Edytowanie: {species}",
         "configuredCount": "Skonfigurowano {count}",
         "searchPlaceholder": "Wpisz aby szukać...",
+        "displayNamePlaceholder": "Taka sama jak nazwa gatunku",
         "saving": "Zapisywanie...",
         "save": "Zapisz",
         "cancel": "Anuluj",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Domyślne",
           "intervalDefaultTooltip": "0 = użyj globalnego domyślnego interwału",
           "noActions": "Brak",
+          "noDisplayName": "Brak",
           "searchPlaceholder": "Szukaj gatunków...",
           "noResults": "Brak pasujących konfiguracji",
           "editDisabledReason": "Zapisz lub zamknij obecny edytor przed edycją innego gatunku",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonimy",
         "description": "Przypisz naukowe nazwy BirdNET do ich zaktualizowanych odpowiedników w nowszej taksonomii. Używane wyłącznie jako rozwiązanie awaryjne przy pobieraniu zdjęć ptaków z Wikipedii i AviCommons; nie zmienia nazw gatunków w wykryciach ani na panelu.",
-        "helpText": "Aby zmienić nazwę, pod którą gatunek pojawia się w interfejsie, edytuj swój plik etykiet BirdNET (ustawienie \"Ścieżka Etykiet\" w ustawieniach głównych).",
+        "helpText": "Aby zmienić nazwę, pod którą gatunek pojawia się w interfejsie, nadaj mu nazwę wyświetlaną na karcie „Niest.”.",
         "birdnetName": "Nazwa BirdNET",
         "updatedName": "Zaktualizowana nazwa naukowa",
         "addButton": "Dodaj synonim",

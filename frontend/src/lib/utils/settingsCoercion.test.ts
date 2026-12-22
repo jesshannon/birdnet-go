@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { coerceSettings } from './settingsCoercion';
+import {
+  coerceSettings,
+  coerceSpeciesSettings,
+  MAX_SPECIES_DISPLAY_NAME_LENGTH,
+} from './settingsCoercion';
 import { hasSettingsChanged } from './settingsChanges';
 import { isPlainObject } from './security';
 
@@ -764,5 +768,39 @@ describe.each(EQ_PATHS)('settingsCoercion equalizer on $name', path => {
     const ownerOut = path.readOwner(coerceSettings('realtime', input));
     expect('equalizer' in ownerOut).toBe(hasKey);
     expect(ownerOut.equalizer).toEqual(value);
+  });
+});
+
+describe('settingsCoercion species config displayName', () => {
+  it('keeps a trimmed, non-blank display name and drops a blank or non-string one', () => {
+    // A malformed fixture on purpose: the number stands for bad data from the server.
+    const malformed = {
+      config: {
+        'european robin': { threshold: 0.5, interval: 0, actions: [], displayName: '  Robin  ' },
+        'great tit': { threshold: 0.5, interval: 0, actions: [], displayName: '   ' },
+        'turdus merula': { threshold: 0.5, interval: 0, actions: [], displayName: 42 },
+      },
+    } as unknown as Parameters<typeof coerceSpeciesSettings>[0];
+    const config = coerceSpeciesSettings(malformed).config ?? {};
+
+    expect(config['european robin'].displayName).toBe('Robin');
+    expect(config['great tit']).not.toHaveProperty('displayName');
+    expect(config['turdus merula']).not.toHaveProperty('displayName');
+  });
+
+  it('caps a display name at the backend limit, counting characters', () => {
+    const config =
+      coerceSpeciesSettings({
+        config: {
+          'european robin': {
+            threshold: 0.5,
+            interval: 0,
+            actions: [],
+            displayName: 'ö'.repeat(MAX_SPECIES_DISPLAY_NAME_LENGTH + 5),
+          },
+        },
+      }).config ?? {};
+
+    expect(config['european robin'].displayName).toBe('ö'.repeat(MAX_SPECIES_DISPLAY_NAME_LENGTH));
   });
 });

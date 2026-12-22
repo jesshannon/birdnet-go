@@ -21,12 +21,15 @@
   import { resolveCommonToScientificUnique } from '$lib/stores/speciesDictionary.svelte';
   import { useUnsavedChangesGuard } from '$lib/utils/useUnsavedChangesGuard.svelte';
   import { samePathAndQuery } from '$lib/stores/unsavedChanges.svelte';
+  import { MAX_SPECIES_DISPLAY_NAME_LENGTH } from '$lib/utils/settingsCoercion';
 
   interface SavePayload {
     species: string;
     threshold: number;
     interval: number;
     actions: Action[];
+    /** Custom display name; omitted when blank. */
+    displayName?: string;
   }
 
   interface Props {
@@ -79,6 +82,8 @@
   let threshold = $state(config?.threshold ?? 0.5);
   // svelte-ignore state_referenced_locally
   let interval = $state(config?.interval ?? 0);
+  // svelte-ignore state_referenced_locally
+  let displayName = $state(config?.displayName ?? '');
   let showActions = $state(!!existingAction);
   let actionCommand = $state(existingAction?.command ?? '');
   let actionParameters = $state(
@@ -93,6 +98,7 @@
     speciesName: speciesName.trim(),
     threshold,
     interval,
+    displayName: displayName.trim(),
     actionCommand,
     actionParameters,
     actionExecuteDefaults,
@@ -104,6 +110,7 @@
     (speciesEdited && speciesName.trim() !== opening.speciesName) ||
     threshold !== opening.threshold ||
     interval !== opening.interval ||
+    displayName.trim() !== opening.displayName ||
     actionCommand !== opening.actionCommand ||
     actionParameters !== opening.actionParameters ||
     actionExecuteDefaults !== opening.actionExecuteDefaults;
@@ -178,11 +185,13 @@
       });
     }
 
+    const trimmedDisplayName = displayName.trim();
     onSave({
       species: resolveCanonicalForSave(),
       threshold,
       interval: Number(interval) || 0,
       actions,
+      ...(trimmedDisplayName ? { displayName: trimmedDisplayName } : {}),
     });
   }
 
@@ -227,7 +236,19 @@
     onPredictionSelect={handleSpeciesPicked}
   />
 
-  <!-- Row 2: Threshold + Interval -->
+  <!-- Row 2: Custom display name (display only; the species key is unchanged) -->
+  <EditorTextField
+    label={t('settings.species.customConfiguration.labels.displayName')}
+    bind:value={displayName}
+    onUpdate={v => (displayName = String(v))}
+    placeholder={speciesName.trim() ||
+      t('settings.species.customConfiguration.displayNamePlaceholder')}
+    helpText={t('settings.species.customConfiguration.helpText.displayName')}
+    maxlength={MAX_SPECIES_DISPLAY_NAME_LENGTH}
+    disabled={disabled || saving}
+  />
+
+  <!-- Row 3: Threshold + Interval -->
   <div class="grid grid-cols-2 gap-3">
     <EditorSlider
       label={t('settings.species.customConfiguration.labels.threshold')}
@@ -252,7 +273,7 @@
     />
   </div>
 
-  <!-- Row 3: Actions (collapsible) -->
+  <!-- Row 4: Actions (collapsible) -->
   <div class="border-t border-[var(--color-base-300)] pt-3">
     <button
       type="button"

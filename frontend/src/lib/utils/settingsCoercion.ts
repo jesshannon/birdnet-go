@@ -128,6 +128,12 @@ export function coerceBoolean(value: unknown, defaultValue = false): boolean {
 }
 
 /**
+ * Longest custom species display name (realtime.species.config displayName)
+ * the backend accepts, in characters. Mirrors conf.MaxSpeciesDisplayNameLength.
+ */
+export const MAX_SPECIES_DISPLAY_NAME_LENGTH = 100;
+
+/**
  * Coerce a value to a string
  */
 export function coerceString(value: unknown, defaultValue = ''): string {
@@ -551,6 +557,17 @@ export function coerceSpeciesSettings(
         interval: coerceNumber(configObj.interval, 0, 3600, 0),
         actions: coerceArray<Action>(configObj.actions, []),
       };
+
+      // Keep a custom display name only when it is a non-blank string; the
+      // backend trims it and rejects one longer than the limit.
+      if (typeof configObj.displayName === 'string') {
+        const displayName = configObj.displayName.trim();
+        if (displayName !== '') {
+          speciesConfig.displayName = Array.from(displayName)
+            .slice(0, MAX_SPECIES_DISPLAY_NAME_LENGTH)
+            .join('');
+        }
+      }
 
       // Filter out actions with empty commands
       if (speciesConfig.actions.length > 0) {

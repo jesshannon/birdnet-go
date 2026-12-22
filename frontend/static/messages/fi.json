@@ -4574,6 +4574,7 @@
           "intro": "Määritä lajikohtaisia asetuksia:",
           "threshold": "Kynnysarvo: Vähimmäisluottamuspistemäärä (0-1) joka vaaditaan havainnon tekemiseen",
           "interval": "Väli: Vähimmäisaika sekunteina saman lajin havaintojen välillä (0 = käytä yleistä oletusarvoa)",
+          "displayName": "Näyttönimi: Valinnainen nimi, joka näytetään lajille koko käyttöliittymässä sen yleisnimen sijaan. Kynnysarvot ja suodattimet käyttävät edelleen lajin nimeä.",
           "actions": "Toiminnot: Mukautetut komennot, jotka suoritetaan kun tämä laji havaitaan"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Kynnysarvo",
           "interval": "Väli",
           "intervalSeconds": "Väli (sek)",
+          "displayName": "Näyttönimi",
           "addButton": "Lisää"
         },
         "noConfigurationsMessage": "Mukautettuja lajikokoonpanoja ei ole lisätty",
@@ -4609,6 +4611,7 @@
         "editing": "Muokataan: {species}",
         "configuredCount": "{count} määritetty",
         "searchPlaceholder": "Kirjoita hakeaksesi...",
+        "displayNamePlaceholder": "Sama kuin lajin nimi",
         "saving": "Tallennetaan...",
         "save": "Tallenna",
         "cancel": "Peruuta",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Oletus",
           "intervalDefaultTooltip": "0 = käytä globaalia oletusväliä",
           "noActions": "Ei mitään",
+          "noDisplayName": "Ei mitään",
           "searchPlaceholder": "Etsi lajeja...",
           "noResults": "Ei vastaavia asetuksia",
           "editDisabledReason": "Tallenna tai sulje nykyinen muokkain ennen toisen lajin muokkaamista",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonyymit",
         "description": "Yhdistä BirdNETin tieteelliset lajinimet niiden päivitettyihin vastineisiin uudemmassa taksonomiassa. Käytetään vain varasijana haettaessa lintukuvia Wikipediasta ja AviCommonsista; ei nimeä lajeja uudelleen havainnoissa tai koontinäytöllä.",
-        "helpText": "Muuttaaksesi lajin käyttöliittymässä näkyvää nimeä, muokkaa BirdNETin tunnistetiedostoa (asetus \"Nimikkeiden polku\" pääasetuksissa).",
+        "helpText": "Muuttaaksesi lajin käyttöliittymässä näkyvää nimeä anna sille näyttönimi välilehdellä \"Mukautet.\".",
         "birdnetName": "BirdNET-nimi",
         "updatedName": "Päivitetty tieteellinen nimi",
         "addButton": "Lisää synonyymi",

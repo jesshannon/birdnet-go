@@ -4574,6 +4574,7 @@
           "intro": "Nakonfigurujte nastavení specifická pro druhy:",
           "threshold": "Práh: Minimální skóre spolehlivosti (0-1) vyžadované pro detekci",
           "interval": "Interval: Minimální čas v sekundách mezi detekcemi stejného druhu (0 = použít globální výchozí hodnotu)",
+          "displayName": "Zobrazovaný název: Volitelný název, který se v celém rozhraní zobrazí místo běžného názvu druhu. Prahy a filtry se stále řídí názvem druhu.",
           "actions": "Akce: Vlastní příkazy, které se mají provést při detekci tohoto druhu"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Práh",
           "interval": "Interval",
           "intervalSeconds": "Interval (s)",
+          "displayName": "Zobrazovaný název",
           "addButton": "Přidat"
         },
         "noConfigurationsMessage": "Nebyly přidány žádné vlastní konfigurace druhů",
@@ -4609,6 +4611,7 @@
         "editing": "Upravuje se: {species}",
         "configuredCount": "{count} nakonfigurováno",
         "searchPlaceholder": "Pište pro vyhledávání...",
+        "displayNamePlaceholder": "Stejný jako název druhu",
         "saving": "Ukládá se...",
         "save": "Uložit",
         "cancel": "Zrušit",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Výchozí",
           "intervalDefaultTooltip": "0 = použít globální výchozí interval",
           "noActions": "Žádný",
+          "noDisplayName": "Žádný",
           "searchPlaceholder": "Hledat druhy...",
           "noResults": "Žádné odpovídající konfigurace",
           "editDisabledReason": "Před úpravou jiného druhu uložte nebo zavřete aktuální editor",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonyma",
         "description": "Přiřaďte vědecké názvy BirdNET k jejich aktualizovaným ekvivalentům v novější taxonomii. Používá se pouze jako záložní možnost při vyhledávání fotografií ptáků na Wikipedii a AviCommons; nepřejmenovává druhy v detekcích ani na nástěnce.",
-        "helpText": "Chcete-li změnit, pod jakým názvem se druh zobrazuje v rozhraní, upravte soubor štítků BirdNET (nastavení \"Cesta ke štítkům\" v Hlavních nastaveních).",
+        "helpText": "Chcete-li změnit, pod jakým názvem se druh zobrazuje v rozhraní, nastavte mu zobrazovaný název na kartě „Vlastní“.",
         "birdnetName": "Název BirdNET",
         "updatedName": "Aktualizovaný vědecký název",
         "addButton": "Přidat synonymum",

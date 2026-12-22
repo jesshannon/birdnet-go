@@ -46,7 +46,7 @@
   import { Filter, ShieldCheck, EyeOff, Sun } from '@lucide/svelte';
   import { loggers } from '$lib/utils/logger';
   import { normalizeForLookup } from '$lib/utils/speciesNames';
-  import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
+  import { localizeSpeciesCommonName } from '$lib/utils/speciesDisplay';
 
   const logger = loggers.settings;
 
@@ -159,7 +159,7 @@
   // Resolve a stored filter value to its visitor-locale label. Reactive to the
   // dictionary store; the stored value itself is never localized.
   function localizeSpeciesLabel(value: string): string {
-    return localizeSpeciesName(speciesScientificMap.get(normalizeForLookup(value)), value);
+    return localizeSpeciesCommonName(speciesScientificMap.get(normalizeForLookup(value)), value);
   }
 
   // PERFORMANCE OPTIMIZATION: Load species list with proper state management

@@ -11,13 +11,14 @@ const KEY_NO_ACTIONS = 'settings.species.customConfiguration.table.noActions';
 const KEY_CUSTOM_ACTION = 'settings.species.customConfiguration.badges.customAction';
 const KEY_NO_RESULTS = 'settings.species.customConfiguration.table.noResults';
 const KEY_EMPTY_TITLE = 'settings.species.customConfiguration.emptyState.title';
+const KEY_NO_DISPLAY_NAME = 'settings.species.customConfiguration.table.noDisplayName';
 
 function makeConfigs(): Record<string, SpeciesConfig> {
   // Raven first so a default ascending sort by species must reorder them. Raven's
   // threshold is the HIGHER one so a threshold sort reorders differently from the
   // species sort (otherwise the threshold test would not be discriminating).
   return {
-    Raven: { threshold: 0.9, interval: 0, actions: [] },
+    Raven: { threshold: 0.9, interval: 0, actions: [], displayName: 'Big black bird' },
     Blackbird: {
       threshold: 0.5,
       interval: 300,
@@ -64,6 +65,23 @@ describe('SpeciesConfigTable', () => {
     expect(screen.getByText('Turdus merula')).toBeInTheDocument();
     expect(screen.getByText('Corvus corax')).toBeInTheDocument();
     expect(document.querySelectorAll('tbody tr')).toHaveLength(2);
+  });
+
+  it('shows the custom display name next to the species name, or a placeholder', () => {
+    renderTable();
+    const ravenRow = screen.getByText('Raven').closest('tr');
+    const blackbirdRow = screen.getByText('Blackbird').closest('tr');
+    if (!ravenRow || !blackbirdRow) throw new Error('rows not rendered');
+    // The species column keeps the species name; the display name has its own column.
+    expect(within(ravenRow).getByText('Big black bird')).toBeInTheDocument();
+    expect(within(blackbirdRow).getByText(KEY_NO_DISPLAY_NAME)).toBeInTheDocument();
+  });
+
+  it('matches the display name in search', async () => {
+    const user = userEvent.setup();
+    renderTable();
+    await user.type(screen.getByRole('textbox'), 'big black');
+    expect(speciesColumnOrder()).toEqual(['Raven']);
   });
 
   it('formats thresholds and intervals', () => {

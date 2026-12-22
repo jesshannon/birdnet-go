@@ -3387,6 +3387,7 @@ export type TranslationKey =
   | 'settings.species.customConfiguration.helpText.intro'
   | 'settings.species.customConfiguration.helpText.threshold'
   | 'settings.species.customConfiguration.helpText.interval'
+  | 'settings.species.customConfiguration.helpText.displayName'
   | 'settings.species.customConfiguration.helpText.actions'
   | 'settings.species.customConfiguration.columnHeaders.species'
   | 'settings.species.customConfiguration.columnHeaders.settings'
@@ -3401,6 +3402,7 @@ export type TranslationKey =
   | 'settings.species.customConfiguration.labels.threshold'
   | 'settings.species.customConfiguration.labels.interval'
   | 'settings.species.customConfiguration.labels.intervalSeconds'
+  | 'settings.species.customConfiguration.labels.displayName'
   | 'settings.species.customConfiguration.labels.addButton'
   | 'settings.species.customConfiguration.noConfigurationsMessage'
   | 'settings.species.customConfiguration.addForm.speciesPlaceholder'
@@ -3411,6 +3413,7 @@ export type TranslationKey =
   | 'settings.species.customConfiguration.editing' // params: species
   | 'settings.species.customConfiguration.configuredCount' // params: count
   | 'settings.species.customConfiguration.searchPlaceholder'
+  | 'settings.species.customConfiguration.displayNamePlaceholder'
   | 'settings.species.customConfiguration.saving'
   | 'settings.species.customConfiguration.save'
   | 'settings.species.customConfiguration.cancel'
@@ -3424,6 +3427,7 @@ export type TranslationKey =
   | 'settings.species.customConfiguration.table.intervalDefault'
   | 'settings.species.customConfiguration.table.intervalDefaultTooltip'
   | 'settings.species.customConfiguration.table.noActions'
+  | 'settings.species.customConfiguration.table.noDisplayName'
   | 'settings.species.customConfiguration.table.searchPlaceholder'
   | 'settings.species.customConfiguration.table.noResults'
   | 'settings.species.customConfiguration.table.editDisabledReason'

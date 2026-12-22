@@ -4574,6 +4574,7 @@
           "intro": "Konfigurēt sugai specifiskus iestatījumus:",
           "threshold": "Slieksnis: minimālais ticamības vērtējums (0-1), kas nepieciešams noteikšanai",
           "interval": "Intervāls: minimālais laiks sekundēs starp vienas sugas noteikšanām (0 = izmantot globālo noklusējumu)",
+          "displayName": "Attēlojamais nosaukums: neobligāts nosaukums, kas visā saskarnē tiek rādīts sugas parastā nosaukuma vietā. Sliekšņi un filtri joprojām izmanto sugas nosaukumu.",
           "actions": "Darbības: pielāgotas komandas, kas jāizpilda, kad šī suga tiek noteikta"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Slieksnis",
           "interval": "Intervāls",
           "intervalSeconds": "Intervāls (s)",
+          "displayName": "Attēlojamais nosaukums",
           "addButton": "Pievienot"
         },
         "noConfigurationsMessage": "Nav pievienotu pielāgotu sugu konfigurāciju",
@@ -4609,6 +4611,7 @@
         "editing": "Rediģē: {species}",
         "configuredCount": "{count} konfigurētas",
         "searchPlaceholder": "Rakstiet, lai meklētu...",
+        "displayNamePlaceholder": "Tāds pats kā sugas nosaukums",
         "saving": "Saglabā...",
         "save": "Saglabāt",
         "cancel": "Atcelt",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Noklusējuma",
           "intervalDefaultTooltip": "0 = izmantot globālo noklusējuma intervālu",
           "noActions": "Nav",
+          "noDisplayName": "Nav",
           "searchPlaceholder": "Meklēt sugas...",
           "noResults": "Nav atbilstošu konfigurāciju",
           "editDisabledReason": "Pirms citas sugas rediģēšanas saglabājiet vai aizveriet pašreizējo redaktoru",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Sinonīmi",
         "description": "Saistiet BirdNET zinātniskos sugu nosaukumus ar to atjauninātajiem ekvivalentiem jaunākajā taksonomijā. Tiek izmantots tikai kā rezerves variants, meklējot putnu fotoattēlus Wikipedia un AviCommons; nepārsauc sugas atklājumos vai informācijas panelī.",
-        "helpText": "Lai mainītu, kā suga tiek attēlota saskarnē, rediģējiet savu BirdNET etiķešu failu (iestatījums \"Etiķešu ceļš\" galvenajos iestatījumos).",
+        "helpText": "Lai mainītu, kā suga tiek attēlota saskarnē, piešķiriet tai attēlojamo nosaukumu cilnē \"Pielāgota\".",
         "birdnetName": "BirdNET nosaukums",
         "updatedName": "Atjaunināts zinātniskais nosaukums",
         "addButton": "Pievienot sinonīmu",

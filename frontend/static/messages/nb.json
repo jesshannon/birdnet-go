@@ -4574,6 +4574,7 @@
           "intro": "Konfigurer artsspecifikke innstillinger:",
           "threshold": "Terskel: Minimumssikkerhetsscore (0-1) kreves for registrering",
           "interval": "Intervall: Minimum tid i sekunder mellom registreringer av samme art (0 = bruk global standard)",
+          "displayName": "Visningsnavn: Valgfritt navn som vises for arten i hele grensesnittet i stedet for det vanlige navnet. Terskler og filtre bruker fortsatt artsnavnet.",
           "actions": "Handlinger: Egendefinerte kommandoer som kjøres når denne arten registreres"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Terskel",
           "interval": "Intervall",
           "intervalSeconds": "Intervall (s)",
+          "displayName": "Visningsnavn",
           "addButton": "Legg til"
         },
         "noConfigurationsMessage": "Ingen egendefinerte artskonfigurasjoner lagt til",
@@ -4609,6 +4611,7 @@
         "editing": "Redigerer: {species}",
         "configuredCount": "{count} konfigurert",
         "searchPlaceholder": "Skriv for å søke...",
+        "displayNamePlaceholder": "Samme som artsnavnet",
         "saving": "Lagrer...",
         "save": "Lagre",
         "cancel": "Avbryt",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Standard",
           "intervalDefaultTooltip": "0 = bruk det globale standardintervallet",
           "noActions": "Ingen",
+          "noDisplayName": "Ingen",
           "searchPlaceholder": "Søk arter...",
           "noResults": "Ingen matchende konfigurasjoner",
           "editDisabledReason": "Lagre eller lukk gjeldende redigeringsprogram før du redigerer en annen art",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonymer",
         "description": "Kart BirdNET vitenskapelige navn til oppdaterte ekvivalenter i nyere taksonomi. Brukes kun som reserveløsning ved oppslag av fuglebilder fra Wikipedia og AviCommons.",
-        "helpText": "For å endre hvordan en art navngis i grensesnittet, rediger BirdNET-etikettfilen din (innstillingen «Etikettsti» under Hovedinnstillinger).",
+        "helpText": "For å endre hvordan en art navngis i grensesnittet, gi den et visningsnavn i fanen «Egendefinert».",
         "birdnetName": "BirdNET-navn",
         "updatedName": "Oppdatert vitenskapelig navn",
         "addButton": "Legg til synonym",

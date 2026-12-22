@@ -4574,6 +4574,7 @@
           "intro": "Configureer soorten-specifieke instellingen:",
           "threshold": "Drempelwaarde: Minimum betrouwbaarheidsscore (0-1) vereist voor detectie",
           "interval": "Interval: Minimum tijd in seconden tussen detecties van dezelfde soorten (0 = gebruik globale standaard)",
+          "displayName": "Weergavenaam: Optionele naam die in de hele interface voor deze soort wordt getoond in plaats van de gewone naam. Drempels en filters gebruiken nog steeds de soortnaam.",
           "actions": "Acties: Aangepaste commando's uit te voeren wanneer deze soorten worden gedetecteerd"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Drempelwaarde",
           "interval": "Interval",
           "intervalSeconds": "Interval (sec)",
+          "displayName": "Weergavenaam",
           "addButton": "Toevoegen"
         },
         "noConfigurationsMessage": "Geen aangepaste soorten configuraties toegevoegd",
@@ -4609,6 +4611,7 @@
         "editing": "Bewerken: {species}",
         "configuredCount": "{count} geconfigureerd",
         "searchPlaceholder": "Typ om te zoeken...",
+        "displayNamePlaceholder": "Gelijk aan de soortnaam",
         "saving": "Opslaan...",
         "save": "Opslaan",
         "cancel": "Annuleren",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Standaard",
           "intervalDefaultTooltip": "0 = gebruik het globale standaardinterval",
           "noActions": "Geen",
+          "noDisplayName": "Geen",
           "searchPlaceholder": "Zoek soorten...",
           "noResults": "Geen overeenkomende configuraties",
           "editDisabledReason": "Sla de huidige editor op of sluit deze voordat u een andere soort bewerkt",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synoniemen",
         "description": "Koppel wetenschappelijke BirdNET-namen aan hun bijgewerkte equivalenten in een nieuwere taxonomie. Wordt alleen als fallback gebruikt bij het ophalen van vogelfoto's van Wikipedia en AviCommons; hernoemt geen soorten in detecties of op het dashboard.",
-        "helpText": "Om te wijzigen hoe een soort in de interface wordt weergegeven, bewerk uw BirdNET-labelbestand (instelling \"Labelpad\" onder Hoofdinstellingen).",
+        "helpText": "Om te wijzigen hoe een soort in de interface wordt weergegeven, geef je hem een weergavenaam op het tabblad \"Aangepast\".",
         "birdnetName": "BirdNET-naam",
         "updatedName": "Bijgewerkte wetenschappelijke naam",
         "addButton": "Synoniem toevoegen",

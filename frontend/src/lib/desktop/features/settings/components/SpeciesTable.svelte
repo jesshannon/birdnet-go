@@ -20,7 +20,7 @@
   import { Download, Bird } from '@lucide/svelte';
   import SortableDataTable from '$lib/desktop/components/data/SortableDataTable.svelte';
   import type { Column } from '$lib/desktop/components/data/DataTable.types';
-  import { localizeSpeciesName } from '$lib/utils/speciesDisplay';
+  import { localizeSpeciesCommonName } from '$lib/utils/speciesDisplay';
 
   interface ActiveSpeciesItem {
     commonName: string;
@@ -51,12 +51,12 @@
     description,
   }: Props = $props();
 
-  // Pair each row with its visitor-locale display name. localizeSpeciesName reads
+  // Pair each row with its visitor-locale display name. localizeSpeciesCommonName reads
   // the dictionary store, so this re-runs on dictionary load and locale switch.
   let localizedSpecies = $derived.by((): LocalizedSpeciesItem[] =>
     species.map(s => ({
       ...s,
-      displayName: localizeSpeciesName(s.scientificName, s.commonName),
+      displayName: localizeSpeciesCommonName(s.scientificName, s.commonName),
     }))
   );
 

@@ -593,6 +593,12 @@ export interface SpeciesConfig {
   threshold: number;
   interval: number;
   actions: Action[];
+  /**
+   * Optional custom name shown for the species instead of its common name.
+   * Display only: the config key, thresholds and filters keep using the
+   * species' common or scientific name.
+   */
+  displayName?: string;
 }
 
 export interface Action {

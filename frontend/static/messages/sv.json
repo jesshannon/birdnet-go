@@ -4574,6 +4574,7 @@
           "intro": "Konfigurera artspecifika inställningar:",
           "threshold": "Tröskelvärde: Minsta konfidenspoäng (0-1) som krävs för detektering",
           "interval": "Intervall: Minsta tid i sekunder mellan detekteringar av samma art (0 = använd globalt standardvärde)",
+          "displayName": "Visningsnamn: Valfritt namn som visas för arten i hela gränssnittet i stället för dess vanliga namn. Tröskelvärden och filter använder fortfarande artens namn.",
           "actions": "Åtgärder: Anpassade kommandon att köra när denna art detekteras"
         },
         "columnHeaders": {
@@ -4596,6 +4597,7 @@
           "threshold": "Tröskelvärde",
           "interval": "Intervall",
           "intervalSeconds": "Intervall (s)",
+          "displayName": "Visningsnamn",
           "addButton": "Lägg till"
         },
         "noConfigurationsMessage": "Inga anpassade artkonfigurationer tillagda",
@@ -4609,6 +4611,7 @@
         "editing": "Redigerar: {species}",
         "configuredCount": "{count} konfigurerade",
         "searchPlaceholder": "Skriv för att söka...",
+        "displayNamePlaceholder": "Samma som artens namn",
         "saving": "Sparar...",
         "save": "Spara",
         "cancel": "Avbryt",
@@ -4627,6 +4630,7 @@
           "intervalDefault": "Standard",
           "intervalDefaultTooltip": "0 = använd det globala standardintervallet",
           "noActions": "Inget",
+          "noDisplayName": "Inget",
           "searchPlaceholder": "Sök arter...",
           "noResults": "Inga matchande konfigurationer",
           "editDisabledReason": "Spara eller stäng den aktuella redigeraren innan du redigerar en annan art",
@@ -4636,7 +4640,7 @@
       "synonyms": {
         "tabLabel": "Synonymer",
         "description": "Koppla BirdNETs vetenskapliga artnamn till deras uppdaterade motsvarigheter i nyare taxonomi. Används endast som reserv vid hämtning av fågelbilder från Wikipedia och AviCommons; byter inte namn på arter i detektioner eller på instrumentpanelen.",
-        "helpText": "För att ändra hur en art visas i gränssnittet, redigera din BirdNET-etikettfil (inställningen \"Etikettsökväg\" under Huvudinställningar).",
+        "helpText": "För att ändra hur en art visas i gränssnittet, ge den ett visningsnamn på fliken \"Anpassad\".",
         "birdnetName": "BirdNET-namn",
         "updatedName": "Uppdaterat vetenskapligt namn",
         "addButton": "Lägg till synonym",
